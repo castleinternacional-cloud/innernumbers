@@ -1,0 +1,85 @@
+{
+ "id": "v2_capillary",
+ "organ": "rbc",
+ "seed": 41,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Encyclopaedia Britannica, Capillary — https://www.britannica.com/science/capillary",
+  "Ebrahimi & Bagchi (2022), Analysis of red blood cell partitioning... microvascular networks (PMC) — https://pmc.ncbi.nlm.nih.gov/articles/PMC8917159/"
+ ],
+ "scenes": [
+  {
+   "say": "Your red blood cells travel through tubes barely wider than they are.",
+   "visual": {
+    "type": "heart3d",
+    "title": "TIGHT FIT",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "A red blood cell is about eight micrometers across.",
+   "visual": {
+    "type": "counter",
+    "value": 8,
+    "label": "RED BLOOD CELL",
+    "suffix": " µm",
+    "note": "7.5–8 µm"
+   }
+  },
+  {
+   "say": "The capillaries they pass through are only eight to ten.",
+   "visual": {
+    "type": "counter",
+    "value": 10,
+    "label": "CAPILLARIES",
+    "suffix": " µm",
+    "note": "most are 8–10 µm wide"
+   }
+  },
+  {
+   "say": "So what happens when it gets even tighter?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "They line up in single file, one cell at a time.",
+   "visual": {
+    "type": "heart3d",
+    "title": "SINGLE FILE"
+   }
+  },
+  {
+   "say": "In computer models, they squeeze through vessels just five and a half micrometers wide.",
+   "visual": {
+    "type": "counter",
+    "value": 5.5,
+    "label": "TIGHTEST VESSEL MODELED",
+    "suffix": " µm",
+    "decimals": 1
+   }
+  },
+  {
+   "say": "So how does a cell bend like that?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "It has no nucleus. Nothing stiff inside, just a flexible bag of hemoglobin.",
+   "visual": {
+    "type": "cutaway",
+    "value": "NO NUCLEUS",
+    "label": "NOTHING STIFF INSIDE"
+   }
+  },
+  {
+   "say": "Which is how it fits through tubes barely wider than it is.",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

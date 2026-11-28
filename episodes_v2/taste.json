@@ -1,0 +1,95 @@
+{
+ "id": "v2_taste",
+ "organ": "tongue",
+ "seed": 37,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Cleveland Clinic, Taste Buds — https://my.clevelandclinic.org/health/body/24684-taste-buds",
+  "Harvard Health, The myth of tongue and taste — https://www.health.harvard.edu/diet-and-nutrition/the-myth-of-tongue-and-taste"
+ ],
+ "scenes": [
+  {
+   "say": "Remember the tongue map from school? Sweet at the tip, bitter at the back? It's wrong.",
+   "visual": {
+    "type": "heart3d",
+    "title": "THE TONGUE MAP",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "Your tongue detects five basic tastes.",
+   "visual": {
+    "type": "counter",
+    "value": 5,
+    "label": "BASIC TASTES",
+    "note": "sweet · salty · sour · bitter · umami"
+   }
+  },
+  {
+   "say": "And taste buds for all five are scattered across the whole tongue.",
+   "visual": {
+    "type": "heart3d",
+    "title": "EVERYWHERE"
+   }
+  },
+  {
+   "say": "So how many taste buds do you have?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Somewhere between two thousand and ten thousand, depending on the person.",
+   "visual": {
+    "type": "bars",
+    "show": 2,
+    "title": "TASTE BUDS",
+    "items": [
+     [
+      "FEWEST",
+      2000,
+      "adults"
+     ],
+     [
+      "MOST",
+      10000,
+      "adults"
+     ]
+    ],
+    "unit": ""
+   }
+  },
+  {
+   "say": "And how long does each one last?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Your taste receptor cells are replaced about every ten days.",
+   "visual": {
+    "type": "counter",
+    "value": 10,
+    "label": "TASTE CELLS REPLACED",
+    "suffix": " days",
+    "note": "every ~10 days"
+   }
+  },
+  {
+   "say": "Slice it open and there are no zones. Just taste buds, everywhere.",
+   "visual": {
+    "type": "cutaway",
+    "value": "NO ZONES",
+    "label": "TASTE BUDS EVERYWHERE"
+   }
+  },
+  {
+   "say": "So that map from school? Forget it.",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

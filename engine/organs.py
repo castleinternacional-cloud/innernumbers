@@ -324,7 +324,72 @@ class Neuron(Organ):
         my = ax & (self._myelin(P[:, 2]) > 0) & (rr > 0.03); c[my] = np.array([245, 245, 255.]) * 1.9
         return c
 
-REGISTRY = {"heart": Heart, "eye": Eye, "lungs": Lungs, "rbc": RBC, "skin": Skin, "bone": Bone, "brain": Brain, "bacteria": Bacteria, "dna": DNA, "neuron": Neuron}
+# ------------------------------------------------------------------ tongue (top view, papillae, taste buds everywhere)
+class Tongue(Organ):
+    name = "tongue"; pal = ((255, 150, 170), (240, 80, 120), (170, 40, 110)); view_tilt = 0.55
+    labels = [("TASTE BUDS", (0.45, -0.55), 1), ("TASTE BUDS", (-0.45, 0.45), -1), ("MUSCLE", (0.0, 0.0), 0)]
+    def f(self, p):
+        x, y, z = p[:, 0], p[:, 1], p[:, 2]
+        wx = 0.72 * (1 + 0.18 * np.clip(z, -1.2, 1.2))          # wider at the back, narrower tip
+        th = 0.28 * (1 + 0.25 * np.clip(z, -1.2, 1.2))
+        groove = 0.12 * np.exp(-(x / 0.07) ** 2) * (y < 0)        # median groove on the top surface
+        bumps = 0.035 * np.sin(x * 38) * np.sin(z * 34)           # papillae
+        return (x / wx) ** 2 + (y / th) ** 2 + (z / 1.2) ** 2 - 1 + groove + bumps
+    def build(self, rng):
+        s = _surface_from_implicit(self.f, NS, rng)
+        v = _sample_implicit(self.f, N - NS, ([-0.95, -0.45, -1.25], [0.95, 0.45, 1.25]), rng)
+        return s, v
+    def pulse(self, t): return 1.0 + 0.012 * math.sin(t * 1.6)
+    def slice_colors(self, P):
+        x, z = P[:, 0], P[:, 2]
+        c = np.array([220, 50, 80.])[None, :] * (1.1 + 0.25 * np.sin(z * 50))[:, None]
+        wx = 0.72 * (1 + 0.18 * np.clip(z, -1.2, 1.2))
+        edge = (x / wx) ** 2 + (z / 1.2) ** 2 > 0.72; c[edge] = np.array([255, 160, 180.]) * 1.5
+        bud = (np.sin(x * 23 + 1.3) * np.sin(z * 19 + 0.7) > 0.8)          # buds scattered over the whole tongue
+        c[bud] = np.array([255, 230, 120.]) * 2.6
+        return c
+
+# ------------------------------------------------------------------ spine segment (vertebral bodies + discs, side view)
+class Spine(Organ):
+    name = "spine"; pal = ((235, 240, 255), (150, 190, 255), (90, 140, 255)); view_rot = 0.35; view_tilt = 0.15
+    K = 6; VH = 0.27; DH = 0.13; R = 0.42
+    labels = [("VERTEBRA", (0.35, 0.6), 1), ("DISC", (-0.38, 0.0), -1), ("WATER-RICH CORE", (-0.03, -0.4), 1)]
+    def _segments(self):
+        z = -((self.K * (self.VH + self.DH)) - self.DH) / 2; out = []
+        for k in range(self.K):
+            out.append(("v", z, z + self.VH)); z += self.VH
+            if k < self.K - 1: out.append(("d", z, z + self.DH)); z += self.DH
+        return out
+    def _curve(self, z): return 0.12 * np.sin(z * 1.8)
+    def _cyl(self, rng, n, z0, z1, r, surf):
+        th = rng.uniform(0, 2 * np.pi, n)
+        if surf:
+            cap = rng.uniform(0, 1, n) < 0.3; rr = np.where(cap, r * np.sqrt(rng.uniform(0, 1, n)), r)
+            z = np.where(cap, np.where(rng.uniform(0, 1, n) < 0.5, z0, z1), rng.uniform(z0, z1, n))
+        else:
+            rr = r * np.sqrt(rng.uniform(0, 1, n)); z = rng.uniform(z0, z1, n)
+        return np.stack([rr * np.cos(th) + self._curve(z), rr * np.sin(th) * 0.85, z], 1)
+    def build(self, rng):
+        segs = self._segments(); L = np.array([b - a for _, a, b in segs]); w = L / L.sum()
+        ns = np.floor(w * NS).astype(int); ns[0] += NS - ns.sum()
+        nv = np.floor(w * (N - NS)).astype(int); nv[0] += (N - NS) - nv.sum()
+        S = [self._cyl(rng, n, a, b, self.R * (0.95 if t == "d" else 1.0), True) for (t, a, b), n in zip(segs, ns)]
+        V = [self._cyl(rng, n, a, b, self.R * 0.95, False) for (t, a, b), n in zip(segs, nv)]
+        return np.concatenate(S), np.concatenate(V)
+    def pulse(self, t): return 1.0 + 0.01 * math.sin(t * 1.4)
+    def slice_colors(self, P):
+        x, z = P[:, 0] - self._curve(P[:, 2]), P[:, 2]
+        c = np.tile(np.array([255, 245, 225.]) * 1.7, (len(P), 1))                       # cortical rim
+        inner = np.abs(x) < self.R * 0.8
+        sp = inner & ((np.sin(x * 40) * np.sin(z * 40)) > 0.15); c[sp] = np.array([255, 150, 120.]) * 1.3   # spongy bone
+        c[inner & ~sp] = np.array([255, 225, 200.]) * 1.2
+        for t, a, b in self._segments():
+            if t != "d": continue
+            m = (z >= a) & (z <= b); c[m] = np.array([200, 210, 255.]) * 1.6               # annulus
+            core = m & (np.abs(x) < self.R * 0.5); c[core] = np.array([40, 170, 255.]) * 2.2  # nucleus (water-rich)
+        return c
+
+REGISTRY = {"heart": Heart, "eye": Eye, "lungs": Lungs, "rbc": RBC, "skin": Skin, "bone": Bone, "brain": Brain, "bacteria": Bacteria, "dna": DNA, "neuron": Neuron, "tongue": Tongue, "spine": Spine}
 _cache = {}
 def get(name, seed=7):
     if name not in _cache: _cache[name] = REGISTRY[name](np.random.default_rng(seed + hash(name) % 97))

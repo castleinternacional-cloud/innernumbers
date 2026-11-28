@@ -65,8 +65,9 @@ def sc_counter(sc, t, lt):
     p, c, _ = organ_screen(organ_of(sc), t, scale=200, cy=H * 0.56)
     v = sc["visual"]; target = v["value"]; dur = sc["_dur"]
     def ov(d):
-        x = ease(lt / max(0.5, min(1.6, dur * 0.6))); val = int(round(target * (1 - (1 - x) ** 3)))
-        fit_text(d, f"{val:,}" + v.get("suffix", ""), H * 0.27, 190, (255, 255, 255))
+        x = ease(lt / max(0.5, min(1.6, dur * 0.6))); dec = v.get("decimals", 0); raw = target * (1 - (1 - x) ** 3)
+        txt = f"{raw:,.{dec}f}" if dec else f"{int(round(raw)):,}"
+        fit_text(d, txt + v.get("suffix", ""), H * 0.27, 190, (255, 255, 255))
         d.text((W / 2, H * 0.27 + 130), v.get("label", ""), font=font(FBo, 54), fill=(255, 210, 225), anchor="mm")
         if v.get("note"): d.text((W / 2, H * 0.27 + 200), v["note"], font=font(FM, 40), fill=(170, 180, 210), anchor="mm")
     return p, c * 0.8, ov
@@ -111,7 +112,8 @@ def sc_linegraph(sc, t, lt):
         d.line([tuple(p) for p in C[:k]], fill=(0, 230, 255), width=7, joint="curve")
         hx, hy = C[k - 1]; val = ys[k - 1]
         d.ellipse([hx - 14, hy - 14, hx + 14, hy + 14], fill=(255, 255, 255))
-        d.text((hx - 20, hy - 50), f"{int(val):,}", font=font(FB, 64), fill=(255, 255, 255), anchor="rm", stroke_width=5, stroke_fill=(0, 0, 0))
+        lab_r = hx - 20 - d.textlength(f"{int(val):,}", font=font(FB, 64)) < GX0 + 10   # near the y-axis: put the value on the right
+        d.text((hx + 20 if lab_r else hx - 20, hy - 50), f"{int(val):,}", font=font(FB, 64), fill=(255, 255, 255), anchor="lm" if lab_r else "rm", stroke_width=5, stroke_fill=(0, 0, 0))
         d.text((W / 2, H * 0.21), v["title"], font=font(FB, 70), fill=(255, 255, 255), anchor="mm")
     return tg, col, ov
 

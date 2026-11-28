@@ -1,0 +1,73 @@
+{
+ "id": "v2_taller",
+ "organ": "spine",
+ "seed": 43,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Radiopaedia, Intervertebral disc (23 discs) — https://radiopaedia.org/articles/intervertebral-disc",
+  "Finite element study of diurnal disc changes, PubMed 19937492 ('Disc height varied by 10%') — https://pubmed.ncbi.nlm.nih.gov/19937492/"
+ ],
+ "scenes": [
+  {
+   "say": "You're taller when you wake up than when you go to bed.",
+   "visual": {
+    "type": "heart3d",
+    "title": "TALLER AT 7AM",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "Between the bones of your spine sit twenty three soft discs.",
+   "visual": {
+    "type": "counter",
+    "value": 23,
+    "label": "DISCS IN YOUR SPINE"
+   }
+  },
+  {
+   "say": "All day, gravity and your own weight press down on them.",
+   "visual": {
+    "type": "heart3d",
+    "title": "SQUEEZED"
+   }
+  },
+  {
+   "say": "So how much do they shrink?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "In one spine model, disc height changed by about ten percent from morning to evening.",
+   "visual": {
+    "type": "counter",
+    "value": 10,
+    "label": "DISC HEIGHT",
+    "suffix": "%",
+    "note": "morning vs evening · spine model"
+   }
+  },
+  {
+   "say": "So where does that height go?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "The discs lose some water under load, then soak it back up while you lie down at night.",
+   "visual": {
+    "type": "cutaway",
+    "value": "WATER",
+    "label": "SQUEEZED OUT, SOAKED BACK"
+   }
+  },
+  {
+   "say": "So measure yourself in the morning. You'll be taller.",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

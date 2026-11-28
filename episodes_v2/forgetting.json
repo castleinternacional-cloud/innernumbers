@@ -1,0 +1,119 @@
+{
+ "id": "v2_forgetting",
+ "organ": "brain",
+ "seed": 31,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Murre & Dros (2015), Replication and Analysis of Ebbinghaus' Forgetting Curve, PLoS ONE — https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928/"
+ ],
+ "scenes": [
+  {
+   "say": "By this time tomorrow, you'll have forgotten about two thirds of what you learn today.",
+   "visual": {
+    "type": "heart3d",
+    "title": "TWO THIRDS",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "In eighteen eighty five, Hermann Ebbinghaus memorized lists of nonsense syllables, then timed how fast he forgot them.",
+   "visual": {
+    "type": "heart3d",
+    "title": "1885",
+    "sub": "Hermann Ebbinghaus"
+   }
+  },
+  {
+   "say": "Just twenty minutes later, he'd kept only fifty eight percent.",
+   "visual": {
+    "type": "counter",
+    "value": 58,
+    "label": "KEPT AFTER 20 MINUTES",
+    "suffix": "%"
+   }
+  },
+  {
+   "say": "So does it keep falling all day?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "No. Most of the drop happens in the first hour. After a full day, it's still around thirty four percent.",
+   "visual": {
+    "type": "linegraph",
+    "title": "MEMORY KEPT",
+    "points": [
+     [
+      0,
+      100
+     ],
+     [
+      0.33,
+      58
+     ],
+     [
+      1,
+      44
+     ],
+     [
+      9,
+      36
+     ],
+     [
+      24,
+      34
+     ]
+    ],
+    "xmax": 24,
+    "ymax": 100,
+    "xlabels": [
+     "0h",
+     "6h",
+     "12h",
+     "18h",
+     "24h"
+    ],
+    "ylabels": [
+     "0%",
+     "25%",
+     "50%",
+     "75%",
+     "100%"
+    ]
+   }
+  },
+  {
+   "say": "And a month later? Twenty one percent. It barely moves.",
+   "visual": {
+    "type": "counter",
+    "value": 21,
+    "label": "KEPT AFTER 31 DAYS",
+    "suffix": "%",
+    "note": "Ebbinghaus 1885 · replicated 2015"
+   }
+  },
+  {
+   "say": "So what makes that last part stick?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Every time he relearned a list, it took less effort. What fades is the memory. What stays is the head start.",
+   "visual": {
+    "type": "cutaway",
+    "value": "RELEARNING",
+    "label": "FASTER EVERY TIME"
+   }
+  },
+  {
+   "say": "So, how much of this will you remember tomorrow?",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

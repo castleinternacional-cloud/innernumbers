@@ -1,0 +1,107 @@
+{
+ "id": "v2_nails",
+ "organ": "skin",
+ "seed": 33,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Yaemsiri, Hou, Slade & He (2010), Growth rate of human fingernails and toenails in healthy American young adults, J Eur Acad Dermatol Venereol — https://pubmed.ncbi.nlm.nih.gov/19744178/"
+ ],
+ "scenes": [
+  {
+   "say": "Quick question. What grows faster, your fingernails or your toenails?",
+   "visual": {
+    "type": "heart3d",
+    "title": "FINGERS OR TOES?",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "Fingernails grow about three and a half millimeters a month.",
+   "visual": {
+    "type": "counter",
+    "value": 3.47,
+    "label": "FINGERNAILS PER MONTH",
+    "suffix": " mm",
+    "decimals": 1
+   }
+  },
+  {
+   "say": "Toenails? Just one point six. Less than half as fast.",
+   "visual": {
+    "type": "bars",
+    "show": 2,
+    "title": "NAIL GROWTH PER MONTH",
+    "items": [
+     [
+      "FINGERS",
+      3.47,
+      "per month"
+     ],
+     [
+      "TOES",
+      1.62,
+      "per month"
+     ]
+    ],
+    "unit": " mm"
+   }
+  },
+  {
+   "say": "So how much is that in a year?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "About four point two centimeters of fingernail. Toenails, under two.",
+   "visual": {
+    "type": "counter",
+    "value": 4.2,
+    "label": "FINGERNAIL PER YEAR",
+    "suffix": " cm",
+    "decimals": 1,
+    "note": "3.47 mm × 12 months"
+   }
+  },
+  {
+   "say": "And where does a nail actually grow from?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Not the tip. From the matrix, living cells hidden under the skin at the base. Every millimeter you clip started there about nine days earlier.",
+   "visual": {
+    "type": "cutaway",
+    "value": "THE MATRIX",
+    "label": "HIDDEN UNDER YOUR SKIN",
+    "labels_override": [
+     [
+      "EPIDERMIS",
+      [
+       0.9,
+       0.93
+      ],
+      1
+     ],
+     [
+      "NAIL MATRIX",
+      [
+       0.9,
+       0.55
+      ],
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "say": "So, fingers or toes? Now you know.",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

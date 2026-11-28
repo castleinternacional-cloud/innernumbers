@@ -1,0 +1,93 @@
+{
+ "id": "v2_blindspot",
+ "organ": "eye",
+ "seed": 39,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Encyclopaedia Britannica, Blind spot — https://www.britannica.com/science/blind-spot"
+ ],
+ "scenes": [
+  {
+   "say": "Right now, there's a hole in your vision. And you've never seen it.",
+   "visual": {
+    "type": "heart3d",
+    "title": "A HOLE",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "At the back of each eye is a spot with zero light sensors.",
+   "visual": {
+    "type": "counter",
+    "value": 0,
+    "label": "LIGHT SENSORS",
+    "note": "no rods · no cones"
+   }
+  },
+  {
+   "say": "It's about one and a half millimeters wide.",
+   "visual": {
+    "type": "counter",
+    "value": 1.5,
+    "label": "THE BLIND SPOT",
+    "suffix": " mm",
+    "decimals": 1
+   }
+  },
+  {
+   "say": "So why is there a gap at all?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Because that's where over a million nerve fibers leave the eye, bundled into the optic nerve.",
+   "visual": {
+    "type": "counter",
+    "value": 1,
+    "label": "NERVE FIBERS LEAVE HERE",
+    "suffix": " million+"
+   }
+  },
+  {
+   "say": "So why don't you see a black dot?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Your brain fills it in. And with two eyes open, each one covers the other's gap.",
+   "visual": {
+    "type": "cutaway",
+    "value": "OPTIC DISC",
+    "label": "NO RODS. NO CONES.",
+    "labels_override": [
+     [
+      "LENS",
+      [
+       0.62,
+       0.0
+      ],
+      1
+     ],
+     [
+      "OPTIC DISC",
+      [
+       -1.0,
+       0.0
+      ],
+      -1
+     ]
+    ]
+   }
+  },
+  {
+   "say": "So that hole? It's there right now.",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

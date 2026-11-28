@@ -1,0 +1,114 @@
+{
+ "id": "v2_sneeze",
+ "organ": "lungs",
+ "seed": 35,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Tang et al. (2013), Qualitative real-time schlieren and shadowgraph imaging of human exhaled airflows, PLoS ONE — https://pmc.ncbi.nlm.nih.gov/articles/PMC3613375/"
+ ],
+ "scenes": [
+  {
+   "say": "Ask anyone how fast a sneeze is, and most will say a hundred miles an hour.",
+   "visual": {
+    "type": "heart3d",
+    "title": "100 MPH?",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "In twenty thirteen, scientists filmed real sneezes with high speed cameras.",
+   "visual": {
+    "type": "heart3d",
+    "title": "FILMED",
+    "sub": "high-speed shadow imaging"
+   }
+  },
+  {
+   "say": "The fastest one they measured? Four and a half meters a second.",
+   "visual": {
+    "type": "counter",
+    "value": 4.5,
+    "label": "FASTEST SNEEZE MEASURED",
+    "suffix": " m/s",
+    "decimals": 1
+   }
+  },
+  {
+   "say": "That's about sixteen kilometers an hour. Around ten miles an hour, not a hundred.",
+   "visual": {
+    "type": "counter",
+    "value": 16,
+    "label": "ABOUT 10 MPH",
+    "suffix": " km/h",
+    "note": "4.5 m/s × 3.6 ≈ 16 km/h"
+   }
+  },
+  {
+   "say": "So is a cough any slower?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Not really. The fastest cough in the same study hit about five meters a second.",
+   "visual": {
+    "type": "bars",
+    "show": 2,
+    "title": "TOP SPEED",
+    "items": [
+     [
+      "SNEEZE",
+      4.5,
+      "max"
+     ],
+     [
+      "COUGH",
+      5,
+      "max"
+     ]
+    ],
+    "unit": " m/s"
+   }
+  },
+  {
+   "say": "So where does all that push come from?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "From your lungs, firing air out in one burst. Fast, but nowhere near highway speed.",
+   "visual": {
+    "type": "cutaway",
+    "value": "YOUR LUNGS",
+    "label": "THE ENGINE BEHIND IT",
+    "labels_override": [
+     [
+      "BRONCHI",
+      [
+       0.32,
+       0.5
+      ],
+      1
+     ],
+     [
+      "AIR SACS",
+      [
+       -0.65,
+       -0.35
+      ],
+      -1
+     ]
+    ]
+   }
+  },
+  {
+   "say": "So next time someone says a hundred miles an hour...",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}
