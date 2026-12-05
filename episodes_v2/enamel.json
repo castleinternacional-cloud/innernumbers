@@ -1,0 +1,96 @@
+{
+ "id": "v2_enamel",
+ "organ": "tooth",
+ "seed": 56,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Cleveland Clinic, Tooth Enamel ('the hardest substance in your body — even stronger than bones'; minerals 'make up 95% of your enamel'; 'water (4%) and proteins (1%)'; 'Once it's gone, it doesn't grow back') — https://my.clevelandclinic.org/health/body/24798-tooth-enamel"
+ ],
+ "scenes": [
+  {
+   "say": "The hardest thing in your body can't heal itself.",
+   "visual": {
+    "type": "heart3d",
+    "title": "HARDEST. CAN'T HEAL.",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "Tooth enamel is even harder than your bones.",
+   "visual": {
+    "type": "heart3d",
+    "title": "HARDER THAN BONE"
+   }
+  },
+  {
+   "say": "About ninety five percent of it is minerals, mostly calcium and phosphorus.",
+   "visual": {
+    "type": "counter",
+    "value": 95,
+    "label": "MINERALS",
+    "suffix": "%"
+   }
+  },
+  {
+   "say": "The rest? Four percent water, one percent protein.",
+   "visual": {
+    "type": "bars",
+    "title": "WHAT ENAMEL IS MADE OF",
+    "unit": "%",
+    "show": 3,
+    "items": [
+     [
+      "MINERALS",
+      95,
+      "calcium, phosphorus"
+     ],
+     [
+      "WATER",
+      4,
+      ""
+     ],
+     [
+      "PROTEIN",
+      1,
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "say": "So if it's that strong, why can't it heal?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Because once enamel is gone, it doesn't grow back.",
+   "visual": {
+    "type": "heart3d",
+    "title": "GONE FOR GOOD"
+   }
+  },
+  {
+   "say": "So what's underneath it?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Softer dentin, and in the middle, the living pulp with nerves and blood vessels.",
+   "visual": {
+    "type": "cutaway",
+    "value": "ENAMEL",
+    "label": "THE OUTER SHIELD"
+   }
+  },
+  {
+   "say": "And that's why",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

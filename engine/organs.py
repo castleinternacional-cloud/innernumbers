@@ -389,7 +389,160 @@ class Spine(Organ):
             core = m & (np.abs(x) < self.R * 0.5); c[core] = np.array([40, 170, 255.]) * 2.2  # nucleus (water-rich)
         return c
 
-REGISTRY = {"heart": Heart, "eye": Eye, "lungs": Lungs, "rbc": RBC, "skin": Skin, "bone": Bone, "brain": Brain, "bacteria": Bacteria, "dna": DNA, "neuron": Neuron, "tongue": Tongue, "spine": Spine}
+# ------------------------------------------------------------------ helpers for tube-shaped organs
+def _tube(rng, path, n, r, surf=True, jitter=0.0):
+    """points on (surf) or inside a tube of radius r (scalar or per-vertex array) around polyline path (k,3)."""
+    path = np.asarray(path, float); seg = np.diff(path, axis=0); L = np.linalg.norm(seg, axis=1)
+    rv = np.broadcast_to(np.asarray(r, float), (len(path),))
+    i = rng.choice(len(seg), n, p=L / L.sum()); u = rng.uniform(0, 1, n)
+    c = path[i] + seg[i] * u[:, None]; rad = rv[i] + (rv[i + 1] - rv[i]) * u
+    d = seg[i] / L[i, None]
+    a = np.cross(d, np.where(np.abs(d[:, 2:3]) < 0.9, [[0, 0, 1.]], [[1., 0, 0]])); a /= np.linalg.norm(a, axis=1, keepdims=True)
+    b = np.cross(d, a); th = rng.uniform(0, 2 * np.pi, n)
+    rr = rad if surf else rad * np.sqrt(rng.uniform(0, 1, n))
+    p = c + (a * np.cos(th)[:, None] + b * np.sin(th)[:, None]) * rr[:, None]
+    return p + rng.normal(size=(n, 3)) * jitter if jitter else p
+
+# ------------------------------------------------------------------ kidney (bean, hilum on +x, coronal slice)
+class Kidney(Organ):
+    name = "kidney"; pal = ((255, 140, 110), (220, 60, 90), (150, 40, 120)); view_rot = 0.0; view_tilt = 0.12
+    labels = [("CORTEX", (-0.5, 0.62), -1), ("MEDULLA", (-0.12, -0.38), -1), ("PELVIS", (0.32, 0.05), 1)]
+    def f(self, p):
+        xb = p[:, 0] + 0.15 * p[:, 2] ** 2                                   # bean bend
+        ell = (xb / 0.62) ** 2 + (p[:, 1] / 0.36) ** 2 + (p[:, 2] / 1.05) ** 2 - 1
+        dent = 1 - ((xb - 0.82) ** 2 + p[:, 1] ** 2 + (p[:, 2] / 1.2) ** 2) / 0.5 ** 2
+        return np.maximum(ell, dent)
+    def build(self, rng):
+        s = _surface_from_implicit(self.f, NS, rng, center=(-0.15, 0, 0))
+        v = _sample_implicit(self.f, N - NS, ([-0.65, -0.4, -1.1], [0.65, 0.4, 1.1]), rng)
+        return s, v
+    def pulse(self, t): return 1.0 + 0.012 * math.sin(t * 2.4)
+    def slice_colors(self, P):
+        x, z = P[:, 0], P[:, 2]
+        rr = np.sqrt(((x + 0.05) / 0.6) ** 2 + (z / 1.0) ** 2)
+        c = np.tile(np.array([255, 120, 90.]) * 1.5, (len(P), 1))                 # cortex
+        ang = np.arctan2(z, x - 0.35); pyr = (rr < 0.78) & (np.cos(ang * 7) > 0.15)
+        c[pyr] = np.array([190, 40, 90.]) * 1.4                                       # pyramids (medulla)
+        c[(rr < 0.78) & ~pyr] = np.array([255, 170, 150.]) * 1.2
+        pel = ((x - 0.3) / 0.28) ** 2 + (z / 0.5) ** 2 < 1; c[pel] = np.array([255, 230, 140.]) * 1.8
+        return c
+
+# ------------------------------------------------------------------ stapes (stirrup: head on top, two crura, footplate)
+class Stapes(Organ):
+    name = "stapes"; pal = ((255, 250, 235), (210, 225, 255), (140, 170, 255)); view_rot = 0.2; view_tilt = 0.05
+    labels = [("HEAD", (0.12, 0.95), 1), ("CRURA", (-0.55, 0.1), -1), ("FOOTPLATE", (0.0, -1.0), 0)]
+    def _paths(self):
+        z = np.linspace(-0.85, 0.62, 40); w = 0.62 * np.sqrt(np.clip(1 - ((z + 0.85) / 1.5) ** 2, 0, 1)) + 0.05
+        return [np.stack([s * w, np.zeros_like(z), z], 1) for s in (-1, 1)]
+    def build(self, rng):
+        cr = self._paths(); ns_c = 1500; nv_c = 1300
+        foot = lambda n, surf: (lambda th, r: np.stack([0.72 * r * np.cos(th), 0.3 * r * np.sin(th),
+                                 -0.92 + rng.uniform(-0.06, 0.06, n) * (1 if not surf else rng.choice([-1, 1], n))], 1))(
+                                 rng.uniform(0, 2 * np.pi, n), (np.sqrt(rng.uniform(0, 1, n)) if not surf else np.where(rng.uniform(0, 1, n) < 0.4, 1.0, np.sqrt(rng.uniform(0, 1, n)))))
+        head = lambda n, surf: (lambda q: np.array([0, 0, 0.85]) + q * (0.2 if surf else 0.2 * rng.uniform(0, 1, (n, 1)) ** (1 / 3)))(
+            (lambda q: q / np.linalg.norm(q, axis=1, keepdims=True))(rng.normal(size=(n, 3))))
+        neck = lambda n, surf: _tube(rng, [[0, 0, 0.55], [0, 0, 0.75]], n, 0.11, surf)
+        s = np.concatenate([_tube(rng, cr[0], ns_c, 0.075), _tube(rng, cr[1], ns_c, 0.075), foot(NS - 2 * ns_c - 900, True), head(600, True), neck(300, True)])
+        v = np.concatenate([_tube(rng, cr[0], nv_c, 0.07, False), _tube(rng, cr[1], nv_c, 0.07, False), foot(N - NS - 2 * nv_c - 600, False), head(400, False), neck(200, False)])
+        return s * 1.15, v * 1.15
+    def pulse(self, t): return 1.0 + 0.02 * math.sin(t * 9) * math.exp(-((t * 0.8) % 1.0) * 3)   # little vibration
+    def slice_colors(self, P):
+        z = P[:, 2] / 1.15
+        c = np.tile(np.array([250, 245, 230.]) * 1.8, (len(P), 1))
+        c[z < -0.8] = np.array([120, 220, 255.]) * 1.8
+        c[z > 0.6] = np.array([255, 210, 150.]) * 1.7
+        return c
+
+# ------------------------------------------------------------------ gut (small intestine coils framed by the large intestine)
+class Gut(Organ):
+    name = "gut"; pal = ((255, 170, 150), (255, 100, 140), (190, 70, 160)); view_rot = 0.0; view_tilt = 0.18
+    labels = [("LARGE INTESTINE", (0.95, 0.55), 1), ("SMALL INTESTINE", (-0.42, 0.12), -1), ("FOLDS + VILLI", (0.28, -0.55), 1)]
+    def _small(self):
+        pts = []; rows = np.linspace(0.62, -0.82, 7)
+        for k, zz in enumerate(rows):
+            xs = np.linspace(-0.68, 0.68, 30)[:: (1 if k % 2 == 0 else -1)]
+            pts.append(np.stack([xs, 0.04 * np.sin(xs * 9), zz + 0.05 * np.sin(xs * 7 + k)], 1))
+        return np.concatenate(pts)
+    def _large(self):
+        a = np.stack([np.full(20, -0.98), np.zeros(20), np.linspace(-0.95, 0.9, 20)], 1)
+        b = np.stack([np.linspace(-0.98, 0.98, 30), np.zeros(30), 0.95 + 0.04 * np.sin(np.linspace(0, 6, 30))], 1)
+        c = np.stack([np.full(20, 0.98), np.zeros(20), np.linspace(0.9, -0.95, 20)], 1)
+        return np.concatenate([a, b, c])
+    def build(self, rng):
+        sm, lg = self._small(), self._large()
+        s = np.concatenate([_tube(rng, sm, 3200, 0.085, jitter=0.008), _tube(rng, lg, NS - 3200, 0.15, jitter=0.01)])
+        v = np.concatenate([_tube(rng, sm, 2400, 0.08, False), _tube(rng, lg, N - NS - 2400, 0.14, False)])
+        return s, v
+    def pulse(self, t): return 1.0 + 0.015 * math.sin(t * 1.7)
+    def slice_colors(self, P):
+        x, z = P[:, 0], P[:, 2]
+        c = np.tile(np.array([255, 120, 150.]) * 1.4, (len(P), 1))
+        lg = (np.abs(np.abs(x) - 0.98) < 0.2) | (z > 0.82); c[lg] = np.array([200, 120, 255.]) * 1.5
+        vil = (~lg) & (np.sin(x * 70) * np.sin(z * 70) > 0.55); c[vil] = np.array([255, 230, 200.]) * 2.2
+        return c
+
+# ------------------------------------------------------------------ liver (big right lobe on screen-left, thin left lobe)
+class Liver(Organ):
+    name = "liver"; pal = ((200, 70, 60), (160, 40, 70), (110, 30, 90)); view_rot = 0.15; view_tilt = 0.3
+    labels = [("RIGHT LOBE", (-0.55, 0.3), -1), ("LEFT LOBE", (0.8, 0.25), 1), ("LIVER CELLS", (0.0, -0.25), 1)]
+    def f(self, p):
+        x, y, z = p[:, 0], p[:, 1], p[:, 2]
+        u = np.clip((x + 1.25) / 2.5, 0, 1)                       # 0 at right lobe, 1 at left tip
+        hz = 0.78 - 0.5 * u; th = 0.5 - 0.32 * u; zc = 0.1 + 0.25 * u
+        groove = 0.25 * np.exp(-((x - 0.2) / 0.08) ** 2) * (z < zc)
+        return (x / 1.28) ** 2 + (y / th) ** 2 + ((z - zc) / hz) ** 2 - 1 + groove
+    def build(self, rng):
+        s = np.concatenate([_surface_from_implicit(self.f, NS // 2, rng, center=(-0.5, 0, 0.1)),
+                            _surface_from_implicit(self.f, NS - NS // 2, rng, center=(0.55, 0, 0.3))])
+        v = _sample_implicit(self.f, N - NS, ([-1.3, -0.55, -0.8], [1.3, 0.55, 1.0]), rng)
+        return s, v
+    def pulse(self, t): return 1.0 + 0.01 * math.sin(t * 1.5)
+    def surface_colors(self, P):
+        return np.tile(np.array([220, 80, 70.]), (len(P), 1)) * (1 + 0.15 * np.sin(P[:, 0] * 5))[:, None]
+    def slice_colors(self, P):
+        x, z = P[:, 0], P[:, 2]
+        hx = np.sin(x * 22) + np.sin((x * 0.5 + z * 0.866) * 22) + np.sin((x * 0.5 - z * 0.866) * 22)   # hexagonal lobules
+        c = np.tile(np.array([200, 50, 70.]) * 1.5, (len(P), 1))
+        c[hx > 1.6] = np.array([255, 200, 120.]) * 2.0                       # central veins
+        c[hx < -1.1] = np.array([140, 30, 80.]) * 1.2
+        return c
+
+# ------------------------------------------------------------------ molar tooth (crown on top, two roots)
+class Tooth(Organ):
+    name = "tooth"; pal = ((240, 248, 255), (200, 220, 255), (150, 180, 255)); view_rot = 0.4; view_tilt = 0.12
+    labels = [("ENAMEL", (0.6, 0.8), 1), ("DENTIN", (-0.48, 0.25), -1), ("PULP", (0.06, 0.05), 1)]
+    def crown(self, p):
+        cusp = 0.09 * (np.cos(p[:, 0] * 6) * np.cos(p[:, 1] * 6)) * (p[:, 2] > 0.6)
+        return (p[:, 0] / 0.68) ** 4 + (p[:, 1] / 0.58) ** 4 + ((p[:, 2] - 0.45) / 0.5) ** 4 - 1 - cusp
+    def roots(self, p):
+        out = []
+        for sx in (-0.32, 0.32):
+            k = np.clip((0.2 - p[:, 2]) / 1.5, 0, 1); r = 0.27 * (1 - 0.7 * k)
+            xx = p[:, 0] - sx * (1 + 0.25 * k)
+            out.append((xx ** 2 + p[:, 1] ** 2) / r ** 2 - 1 + np.where((p[:, 2] > 0.3) | (p[:, 2] < -1.3), 9, 0))
+        return np.minimum(*out)
+    def f(self, p): return np.minimum(self.crown(p), self.roots(p))
+    def build(self, rng):
+        s = np.concatenate([_surface_from_implicit(self.f, NS - 2400, rng, center=(0, 0, 0.45)),
+                            _surface_from_implicit(self.f, 1200, rng, center=(-0.38, 0, -0.55)),
+                            _surface_from_implicit(self.f, 1200, rng, center=(0.38, 0, -0.55))])
+        v = _sample_implicit(self.f, N - NS, ([-0.75, -0.65, -1.35], [0.75, 0.65, 1.05]), rng)
+        return s, v
+    def pulse(self, t): return 1.0 + 0.008 * math.sin(t * 1.3)
+    def slice_colors(self, P):
+        p = P.copy(); p[:, 1] = 0
+        c = np.tile(np.array([255, 225, 150.]) * 1.4, (len(P), 1))                       # dentin
+        en = (self.crown(p) > -0.62) & (p[:, 2] > 0.12)
+        c[en] = np.array([235, 245, 255.]) * 2.0                                           # enamel cap
+        pulp = ((p[:, 0] / 0.26) ** 2 + ((p[:, 2] - 0.32) / 0.22) ** 2 < 1)
+        for sx in (-0.32, 0.32):
+            k = np.clip((0.2 - p[:, 2]) / 1.5, 0, 1)
+            pulp |= (np.abs(p[:, 0] - sx * (1 + 0.25 * k)) < 0.06 * (1 - 0.6 * k)) & (p[:, 2] < 0.25) & (p[:, 2] > -1.2)
+        c[pulp] = np.array([255, 70, 100.]) * 1.8
+        return c
+
+REGISTRY = {"heart": Heart, "eye": Eye, "lungs": Lungs, "rbc": RBC, "skin": Skin, "bone": Bone, "brain": Brain, "bacteria": Bacteria, "dna": DNA, "neuron": Neuron, "tongue": Tongue, "spine": Spine,
+            "kidney": Kidney, "stapes": Stapes, "gut": Gut, "liver": Liver, "tooth": Tooth}
 _cache = {}
 def get(name, seed=7):
     if name not in _cache: _cache[name] = REGISTRY[name](np.random.default_rng(seed + hash(name) % 97))

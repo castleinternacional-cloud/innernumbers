@@ -1,0 +1,76 @@
+{
+ "id": "v2_liver",
+ "organ": "liver",
+ "seed": 55,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Preziosi & Monga (2017), 'Update on the Mechanisms of Liver Regeneration', Semin Liver Dis 37(2):141-151 ('the liver is the only organ capable of complete regrowth after 70% removal') — https://pmc.ncbi.nlm.nih.gov/articles/PMC5700459/",
+  "Kang, Mars & Michalopoulos (2012), 'Signals and Cells Involved in Regulating Liver Regeneration', Cells 1(4):1261-92 ('the cells of the remaining lobes restore liver mass over the course of 1-2 weeks' in rodents; 'resection ... does not induce spatial replacement of the part of the organ that was lost') — https://pmc.ncbi.nlm.nih.gov/articles/PMC3901148/"
+ ],
+ "scenes": [
+  {
+   "say": "If surgeons remove two thirds of a liver, does the missing piece grow back?",
+   "visual": {
+    "type": "heart3d",
+    "title": "2/3 REMOVED",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "The liver can fully regrow its mass after seventy percent is removed. No other organ can do that.",
+   "visual": {
+    "type": "counter",
+    "value": 70,
+    "label": "CAN BE REMOVED",
+    "suffix": "%",
+    "note": "and the mass still comes back"
+   }
+  },
+  {
+   "say": "In lab rodents, the rest of the liver restores the lost mass in one to two weeks.",
+   "visual": {
+    "type": "counter",
+    "value": 2,
+    "label": "TO RESTORE THE MASS",
+    "prefix": "1–",
+    "suffix": " WEEKS",
+    "note": "in rodents"
+   }
+  },
+  {
+   "say": "So does the cut piece come back?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "No. The missing piece itself never returns.",
+   "visual": {
+    "type": "heart3d",
+    "title": "NOT THE SAME PIECE"
+   }
+  },
+  {
+   "say": "So where does the new liver come from?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "The cells left behind divide and grow, so the remaining lobes get bigger.",
+   "visual": {
+    "type": "cutaway",
+    "value": "BIGGER",
+    "label": "THE REST GROWS"
+   }
+  },
+  {
+   "say": "So the answer is no. And yes.",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

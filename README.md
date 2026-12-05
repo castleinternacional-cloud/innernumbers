@@ -25,9 +25,10 @@ English channel "Inner Numbers — your body, counted". Owner: Mathias.
 ep001 heartbeats · ep002 blinking · ep003 breathing · ep004 red blood cells · ep005 skin · ep006 bones · ep007 brain
 W48 (episodes_v2): bacteria (10:1 myth) · dna (2 m per cell) · eyecolor (rods vs cones) · vessels (60,000 miles) · hair (100 a day) · sevenyears (7-year myth) · nerves (signal speed)
 W49 (episodes_v2): forgetting (Ebbinghaus curve) · nails (fingers vs toes) · sneeze (100 mph myth) · taste (tongue map myth) · blindspot (optic disc) · capillary (RBC tight fit) · taller (spinal discs, morning height)
+W50 (episodes_v2): temperature (98.6°F myth) · kidneys (180 L filtered a day) · stapes (smallest bone) · gut (not a tennis court) · liver (regrowth) · enamel (hardest, can't heal) · eyegrowth (eyes do grow)
 Inner Factory (films/): mucus · red cell 120 days · knuckles · sweat · bones alarm
-Organs in engine/organs.py: heart, eye, lungs, rbc, skin, bone, brain, bacteria, dna, neuron, tongue, spine
-Counter scenes accept `"decimals": 1` to show values like 3.5 mm.
+Organs in engine/organs.py: heart, eye, lungs, rbc, skin, bone, brain, bacteria, dna, neuron, tongue, spine, kidney, stapes, gut, liver, tooth
+Counter scenes accept `"decimals": 1` to show values like 3.5 mm, and `"prefix": "30–"` to show ranges like 30–40 m².
 
 ## Publishing (since 15 Nov 2026)
 - Videos go to branch `media` (`media/w{N}_{topic}.mp4`); Buffer downloads them from raw.githubusercontent.com at publish time — never delete that branch.

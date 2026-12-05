@@ -1,0 +1,84 @@
+{
+ "id": "v2_eyegrowth",
+ "organ": "eye",
+ "seed": 57,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "American Academy of Ophthalmology, 'Are eyes fully grown at birth?' ('about 16.5 mm' newborn, 'about 24 mm' adult; growth 'especially during the first two years of life, with a second growth spurt occurring around puberty') — https://www.aao.org/eye-health/ask-ophthalmologist-q/are-eyes-fully-grown-at-birth",
+  "Cleveland Clinic, 'Do Your Eyes Grow as You Age?' ('By age 2 ... around 22.5 millimeters'; 'Most eyes grow roughly 50% between birth and adulthood') — https://health.clevelandclinic.org/do-eyes-grow"
+ ],
+ "scenes": [
+  {
+   "say": "You've heard your eyes never grow. They do.",
+   "visual": {
+    "type": "heart3d",
+    "title": "EYES DON'T GROW?",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "At birth, your eye was about sixteen and a half millimeters long.",
+   "visual": {
+    "type": "counter",
+    "value": 16.5,
+    "label": "AT BIRTH",
+    "decimals": 1,
+    "suffix": " mm"
+   }
+  },
+  {
+   "say": "As an adult, it's about twenty four.",
+   "visual": {
+    "type": "counter",
+    "value": 24,
+    "label": "ADULT",
+    "suffix": " mm"
+   }
+  },
+  {
+   "say": "So when does all that growth happen?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Mostly before your second birthday. By two, it's about twenty two and a half millimeters.",
+   "visual": {
+    "type": "counter",
+    "value": 22.5,
+    "label": "BY AGE 2",
+    "decimals": 1,
+    "suffix": " mm"
+   }
+  },
+  {
+   "say": "Then there's a second growth spurt around puberty.",
+   "visual": {
+    "type": "heart3d",
+    "title": "SECOND SPURT"
+   }
+  },
+  {
+   "say": "So how much does it grow in total?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "About fifty percent, from the day you're born to adulthood.",
+   "visual": {
+    "type": "cutaway",
+    "value": "+50%",
+    "label": "BIRTH TO ADULT"
+   }
+  },
+  {
+   "say": "So next time someone says your eyes never grow",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

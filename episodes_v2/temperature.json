@@ -1,0 +1,95 @@
+{
+ "id": "v2_temperature",
+ "organ": "skin",
+ "seed": 51,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Protsiv et al. (2020), 'Decreasing human body temperature in the United States since the Industrial Revolution', eLife 9:e49555 — https://pmc.ncbi.nlm.nih.gov/articles/PMC6946399/"
+ ],
+ "scenes": [
+  {
+   "say": "Ninety eight point six is normal body temperature, right? Not anymore.",
+   "visual": {
+    "type": "heart3d",
+    "title": "98.6°F?",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "That number comes from eighteen fifty one, when a German doctor measured twenty five thousand patients.",
+   "visual": {
+    "type": "counter",
+    "value": 25000,
+    "label": "PATIENTS · 1851",
+    "note": "Wunderlich, Leipzig"
+   }
+  },
+  {
+   "say": "He set normal at thirty seven degrees Celsius.",
+   "visual": {
+    "type": "counter",
+    "value": 37.0,
+    "label": "NORMAL, SINCE 1851",
+    "decimals": 1,
+    "suffix": "°C",
+    "note": "= 98.6°F"
+   }
+  },
+  {
+   "say": "So are we still that warm?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "In twenty twenty, Stanford researchers compared records of people born across almost two hundred years.",
+   "visual": {
+    "type": "heart3d",
+    "title": "200 YEARS OF DATA"
+   }
+  },
+  {
+   "say": "Men born in the early eighteen hundreds ran zero point five nine degrees warmer than men today.",
+   "visual": {
+    "type": "counter",
+    "value": 0.59,
+    "label": "WARMER IN THE EARLY 1800s",
+    "decimals": 2,
+    "suffix": "°C"
+   }
+  },
+  {
+   "say": "That's a drop of about zero point zero three degrees every decade.",
+   "visual": {
+    "type": "counter",
+    "value": 0.03,
+    "label": "COOLER EVERY DECADE",
+    "decimals": 2,
+    "suffix": "°C",
+    "note": "by birth decade"
+   }
+  },
+  {
+   "say": "So why are we cooling down?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "One leading idea: fewer infections and less inflammation, so the body makes a little less heat.",
+   "visual": {
+    "type": "cutaway",
+    "value": "COOLER",
+    "label": "LESS INFLAMMATION, LESS HEAT"
+   }
+  },
+  {
+   "say": "So the next time someone tells you",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

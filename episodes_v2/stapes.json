@@ -1,0 +1,79 @@
+{
+ "id": "v2_stapes",
+ "organ": "stapes",
+ "seed": 53,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Cleveland Clinic, Ossicles ('the smallest bone in the human body, measuring only a few millimeters'; malleus, incus, stapes; 'They amplify (boost) the sound signal') — https://my.clevelandclinic.org/health/body/ossicles",
+  "Cleveland Clinic, Skeletal System (206 bones in an adult) — https://my.clevelandclinic.org/health/body/21048-skeletal-system"
+ ],
+ "scenes": [
+  {
+   "say": "Where's the smallest bone in your body? Most people guess a toe.",
+   "visual": {
+    "type": "heart3d",
+    "title": "SMALLEST BONE?",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "You have two hundred and six bones.",
+   "visual": {
+    "type": "counter",
+    "value": 206,
+    "label": "BONES IN AN ADULT"
+   }
+  },
+  {
+   "say": "The smallest isn't in your hands or your feet. It's inside your ear.",
+   "visual": {
+    "type": "heart3d",
+    "title": "INSIDE YOUR EAR"
+   }
+  },
+  {
+   "say": "So what is it doing in there?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "It's one of three tiny bones: the hammer, the anvil, and the stirrup.",
+   "visual": {
+    "type": "counter",
+    "value": 3,
+    "label": "TINY BONES IN EACH EAR"
+   }
+  },
+  {
+   "say": "The stirrup, called the stapes, is only a few millimeters across.",
+   "visual": {
+    "type": "heart3d",
+    "title": "STAPES",
+    "sub": "only a few millimeters"
+   }
+  },
+  {
+   "say": "So why does it need to be so small?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "It passes vibrations from your eardrum to your inner ear, and makes them bigger on the way.",
+   "visual": {
+    "type": "cutaway",
+    "value": "LOUDER",
+    "label": "VIBRATIONS, BOOSTED"
+   }
+  },
+  {
+   "say": "So next time someone asks",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

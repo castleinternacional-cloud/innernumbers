@@ -1,0 +1,84 @@
+{
+ "id": "v2_gut",
+ "organ": "gut",
+ "seed": 54,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Helander & Fändriks (2014), 'Surface area of the digestive tract – revisited', Scand J Gastroenterol 49(6):681-9 — https://pubmed.ncbi.nlm.nih.gov/24694282/",
+  "University of Gothenburg press release (ScienceDaily, 23 Apr 2014): 'between 30 and 40 square meters'; textbooks 'between 180 and 300 square meters'; large intestine 'approximately 2 square meters'; 'half of a badminton court' — https://www.sciencedaily.com/releases/2014/04/140423111505.htm"
+ ],
+ "scenes": [
+  {
+   "say": "Textbooks said the inside of your gut was as big as a tennis court. Then someone measured it.",
+   "visual": {
+    "type": "heart3d",
+    "title": "A TENNIS COURT?",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "The old estimate: one hundred and eighty to three hundred square meters.",
+   "visual": {
+    "type": "counter",
+    "value": 300,
+    "label": "OLD TEXTBOOK ESTIMATE",
+    "prefix": "180–",
+    "suffix": " m²"
+   }
+  },
+  {
+   "say": "So what did they actually find?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "In twenty fourteen, researchers in Sweden measured it again: thirty to forty square meters.",
+   "visual": {
+    "type": "counter",
+    "value": 40,
+    "label": "MEASURED IN 2014",
+    "prefix": "30–",
+    "suffix": " m²"
+   }
+  },
+  {
+   "say": "That's about half a badminton court. Roughly a studio apartment.",
+   "visual": {
+    "type": "heart3d",
+    "title": "HALF A BADMINTON COURT"
+   }
+  },
+  {
+   "say": "So where is all that area?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Not in the large intestine. It adds only about two square meters.",
+   "visual": {
+    "type": "counter",
+    "value": 2,
+    "label": "LARGE INTESTINE",
+    "suffix": " m²"
+   }
+  },
+  {
+   "say": "Almost all of it is the small intestine, folded and covered in tiny finger-like villi.",
+   "visual": {
+    "type": "cutaway",
+    "value": "FOLDS",
+    "label": "MOST OF IT: SMALL INTESTINE"
+   }
+  },
+  {
+   "say": "Still huge. Just not a tennis court. So if anyone tells you",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

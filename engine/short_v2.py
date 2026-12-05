@@ -67,7 +67,7 @@ def sc_counter(sc, t, lt):
     def ov(d):
         x = ease(lt / max(0.5, min(1.6, dur * 0.6))); dec = v.get("decimals", 0); raw = target * (1 - (1 - x) ** 3)
         txt = f"{raw:,.{dec}f}" if dec else f"{int(round(raw)):,}"
-        fit_text(d, txt + v.get("suffix", ""), H * 0.27, 190, (255, 255, 255))
+        fit_text(d, v.get("prefix", "") + txt + v.get("suffix", ""), H * 0.27, 190, (255, 255, 255))
         d.text((W / 2, H * 0.27 + 130), v.get("label", ""), font=font(FBo, 54), fill=(255, 210, 225), anchor="mm")
         if v.get("note"): d.text((W / 2, H * 0.27 + 200), v["note"], font=font(FM, 40), fill=(170, 180, 210), anchor="mm")
     return p, c * 0.8, ov
@@ -120,7 +120,7 @@ def sc_linegraph(sc, t, lt):
 def sc_bars(sc, t, lt, state):
     v = sc["visual"]; items = v["items"]; show = v["show"]   # how many bars visible in this scene
     n = len(items); vmax = max(i[1] for i in items)
-    bw = 200; gap = (W - 2 * 120 - n * bw) / (n - 1); base = H * 0.64; top = H * 0.26
+    bw = 200; gap = (W - 2 * 120 - n * bw) / (n - 1); base = H * 0.64; top = H * 0.29
     dp, dc = dust(t, 0.5); tg = dp.copy(); col = dc.copy()
     per = int(N * 0.6 / n)
     rects = []

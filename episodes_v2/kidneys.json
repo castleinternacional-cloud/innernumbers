@@ -1,0 +1,76 @@
+{
+ "id": "v2_kidneys",
+ "organ": "kidney",
+ "seed": 52,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "OpenStax Anatomy & Physiology 2e, 25.5 Physiology of Urine Formation ('about 180 L/day in men and 150 L/day in women'; 'only about 1–2 liters of urine'; 'Ninety-nine percent of this filtrate is returned') — https://openstax.org/books/anatomy-and-physiology-2e/pages/25-5-physiology-of-urine-formation"
+ ],
+ "scenes": [
+  {
+   "say": "Your kidneys filter about one hundred and eighty liters every single day.",
+   "visual": {
+    "type": "heart3d",
+    "title": "180 LITERS A DAY",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "That's how much fluid they pull out of your blood to clean it.",
+   "visual": {
+    "type": "counter",
+    "value": 180,
+    "label": "LITERS FILTERED A DAY",
+    "suffix": " L",
+    "note": "about 150 L in women"
+   }
+  },
+  {
+   "say": "But you don't pee one hundred and eighty liters. So where does it go?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Only about one to two liters leave as urine.",
+   "visual": {
+    "type": "counter",
+    "value": 2,
+    "label": "LEAVES AS URINE",
+    "prefix": "1–",
+    "suffix": " L"
+   }
+  },
+  {
+   "say": "Ninety nine percent goes straight back into your blood.",
+   "visual": {
+    "type": "counter",
+    "value": 99,
+    "label": "PUT BACK IN YOUR BLOOD",
+    "suffix": "%"
+   }
+  },
+  {
+   "say": "So how do they take that much back?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "The outer layer filters, then millions of tiny tubes pull the water and salts back before the rest drains out.",
+   "visual": {
+    "type": "cutaway",
+    "value": "99%",
+    "label": "PULLED BACK IN"
+   }
+  },
+  {
+   "say": "And tomorrow, they'll do it all again.",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}
