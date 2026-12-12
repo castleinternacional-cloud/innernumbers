@@ -1,0 +1,92 @@
+{
+ "id": "v2_tongue",
+ "organ": "tongue",
+ "seed": 63,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Library of Congress, Everyday Mysteries: What is the strongest muscle in the human body? ('There is no one answer for this question since there are different ways to measure strength'; 'The strongest muscle based on its weight is the masseter'; 'a force as great as 55 pounds (25 kilograms) on the incisors or 200 pounds (90.7 kilograms) on the molars'; the tongue 'is made up of groups of muscles') — https://www.loc.gov/everyday-mysteries/biology-and-human-anatomy/item/what-is-the-strongest-muscle-in-the-human-body/"
+ ],
+ "scenes": [
+  {
+   "say": "Your tongue is the strongest muscle in your body. That's a myth.",
+   "visual": {
+    "type": "heart3d",
+    "title": "STRONGEST MUSCLE?",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "There's no single strongest muscle. It depends on how you measure strength.",
+   "visual": {
+    "type": "heart3d",
+    "title": "IT DEPENDS"
+   }
+  },
+  {
+   "say": "So, for its weight, which one wins?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Your masseter. The muscle you chew with.",
+   "visual": {
+    "type": "heart3d",
+    "title": "THE MASSETER",
+    "sub": "your chewing muscle"
+   }
+  },
+  {
+   "say": "It can close your back teeth with up to two hundred pounds of force.",
+   "visual": {
+    "type": "counter",
+    "value": 200,
+    "label": "POUNDS ON THE MOLARS",
+    "note": "about 90 kilograms"
+   }
+  },
+  {
+   "say": "On your front teeth, about fifty five.",
+   "visual": {
+    "type": "bars",
+    "title": "BITE FORCE",
+    "unit": " lb",
+    "show": 2,
+    "items": [
+     [
+      "MOLARS",
+      200,
+      ""
+     ],
+     [
+      "FRONT TEETH",
+      55,
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "say": "So what is your tongue, then?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Not one muscle at all. It's a whole group of muscles working together.",
+   "visual": {
+    "type": "cutaway",
+    "value": "A GROUP",
+    "label": "NOT JUST ONE MUSCLE"
+   }
+  },
+  {
+   "say": "So next time someone tells you",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

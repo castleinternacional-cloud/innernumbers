@@ -1,0 +1,91 @@
+{
+ "id": "v2_lungs",
+ "organ": "lungs_lr",
+ "seed": 62,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Cleveland Clinic, Lungs ('The lung on your right side is divided into three lobes'; 'Your left lung has two lobes'; 'The superior lobe has an indent (cardiac notch) to make space for your heart') — https://my.clevelandclinic.org/health/body/8960-lungs",
+  "OpenStax Anatomy & Physiology, 22.2 The Lungs ('the left lung occupies a smaller volume than the right'; cardiac notch 'allows space for the heart') — https://openstax.org/books/anatomy-and-physiology/pages/22-2-the-lungs"
+ ],
+ "scenes": [
+  {
+   "say": "Are your two lungs the same size? Think before you answer.",
+   "visual": {
+    "type": "heart3d",
+    "title": "SAME SIZE?",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "They're not. Your left lung is smaller than your right.",
+   "visual": {
+    "type": "heart3d",
+    "title": "LEFT < RIGHT"
+   }
+  },
+  {
+   "say": "Your right lung has three lobes.",
+   "visual": {
+    "type": "counter",
+    "value": 3,
+    "label": "LOBES ON THE RIGHT"
+   }
+  },
+  {
+   "say": "Your left lung has only two.",
+   "visual": {
+    "type": "bars",
+    "title": "LOBES PER LUNG",
+    "unit": "",
+    "show": 2,
+    "items": [
+     [
+      "RIGHT",
+      3,
+      ""
+     ],
+     [
+      "LEFT",
+      2,
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "say": "So why would your body build them uneven?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Because something else needs that space.",
+   "visual": {
+    "type": "heart3d",
+    "title": "SOMETHING'S IN THE WAY"
+   }
+  },
+  {
+   "say": "So what's in the way?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Your heart. The left lung has a notch, called the cardiac notch, to make room for it.",
+   "visual": {
+    "type": "cutaway",
+    "value": "CARDIAC NOTCH",
+    "label": "ROOM FOR YOUR HEART"
+   }
+  },
+  {
+   "say": "So the next time someone asks you",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

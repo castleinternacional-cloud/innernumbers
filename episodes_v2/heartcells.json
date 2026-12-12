@@ -1,0 +1,96 @@
+{
+ "id": "v2_heartcells",
+ "organ": "heart",
+ "seed": 64,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Bergmann et al. (2009), Evidence for cardiomyocyte renewal in humans, Science 324:98–102 ('a gradual decrease from 1% turning over annually at the age of 20 to 0.3% at the age of 75'; 'Less than 50% of cardiomyocytes are exchanged during a normal lifespan'; carbon-14 from nuclear bomb tests used to date the cells) — https://pmc.ncbi.nlm.nih.gov/articles/PMC2991140/"
+ ],
+ "scenes": [
+  {
+   "say": "Your heart muscle replaces about one percent of its cells a year. At best.",
+   "visual": {
+    "type": "heart3d",
+    "title": "1% A YEAR",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "That's at age twenty.",
+   "visual": {
+    "type": "counter",
+    "value": 1,
+    "label": "RENEWED PER YEAR",
+    "suffix": "%",
+    "note": "at age 20"
+   }
+  },
+  {
+   "say": "By seventy five, it's down to zero point three percent.",
+   "visual": {
+    "type": "bars",
+    "title": "RENEWED PER YEAR",
+    "unit": "%",
+    "show": 2,
+    "items": [
+     [
+      "AGE 20",
+      1.0,
+      "per year"
+     ],
+     [
+      "AGE 75",
+      0.3,
+      "per year"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "So over a whole life, how much of your heart gets replaced?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Less than half.",
+   "visual": {
+    "type": "counter",
+    "value": 50,
+    "label": "REPLACED IN A LIFETIME",
+    "prefix": "< ",
+    "suffix": "%"
+   }
+  },
+  {
+   "say": "So how did scientists even measure that?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "With carbon fourteen from nuclear bomb tests, locked inside the DNA of heart cells.",
+   "visual": {
+    "type": "heart3d",
+    "title": "CARBON-14",
+    "sub": "from nuclear bomb tests"
+   }
+  },
+  {
+   "say": "Which means most of the muscle cells beating in your chest right now will be with you your whole life.",
+   "visual": {
+    "type": "cutaway",
+    "value": "FOR LIFE",
+    "label": "MOST OF THESE CELLS"
+   }
+  },
+  {
+   "say": "Because every year, at most",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

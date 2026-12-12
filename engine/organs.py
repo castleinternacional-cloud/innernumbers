@@ -541,8 +541,43 @@ class Tooth(Organ):
         c[pulp] = np.array([255, 70, 100.]) * 1.8
         return c
 
+# ------------------------------------------------------------------ lungs, anatomical: smaller left lung with a cardiac notch + the heart in it
+class LungsLR(Lungs):
+    name = "lungs_lr"
+    labels = [("RIGHT LUNG", (-0.62, 0.35), -1), ("LEFT LUNG", (0.66, 0.4), 1), ("HEART", (0.14, -0.4), -1)]
+    HC = np.array([0.14, 0.02, -0.40]); HR = np.array([0.30, 0.26, 0.30])
+    def build(self, rng):
+        def right(p):   # patient's right = screen left (-x)
+            x = (p[:, 0] + 0.58) / 0.48; y = p[:, 1] / 0.42; z = (p[:, 2] + 0.05) / (0.95 - 0.15 * (p[:, 2] > 0.4))
+            return x * x + y * y + z * z - 1 + 3.0 * (p[:, 0] + 0.18).clip(0)
+        def left(p):    # smaller, narrower, with the cardiac notch
+            x = (p[:, 0] - 0.64) / 0.40; y = p[:, 1] / 0.40; z = (p[:, 2] + 0.02) / (0.88 - 0.14 * (p[:, 2] > 0.4))
+            body = x * x + y * y + z * z - 1 + 3.0 * (0.24 - p[:, 0]).clip(0)
+            notch = 1 - (((p[:, 0] - 0.30) / 0.36) ** 2 + (p[:, 1] / 0.6) ** 2 + ((p[:, 2] + 0.42) / 0.36) ** 2)
+            return np.maximum(body, notch)
+        heart = lambda p: (((p - self.HC) / self.HR) ** 2).sum(1) - 1
+        f = lambda p: np.minimum(right(p), left(p))
+        sl = np.concatenate([_surface_from_implicit(right, (NS - 1600) // 2 + 200, rng, center=(-0.6, 0, 0)),
+                             _surface_from_implicit(left, (NS - 1600) // 2 - 200, rng, center=(0.66, 0, 0.1))])
+        hs = _surface_from_implicit(heart, 700, rng, center=tuple(self.HC))
+        tree = self._tree(rng, 900)
+        v = _sample_implicit(f, N - NS - 1200, ([-1.2, -0.5, -1.1], [1.2, 0.5, 1.0]), rng)
+        self.tree_inner = self._tree(rng, 1200, inner=True)
+        return np.concatenate([sl, hs, tree]), np.concatenate([v, self.tree_inner])
+    def _is_heart(self, P): return (((P - self.HC) / (self.HR * 1.05)) ** 2).sum(1) < 1
+    def surface_colors(self, P):
+        p0, p1, p2 = [np.array(c, float) for c in self.pal]
+        tt = np.clip((P[:, 2] + 1.2) / 2.6, 0, 1)[:, None]
+        c = np.where(tt < .5, p0 + (p1 - p0) * tt * 2, p1 + (p2 - p1) * (tt - .5) * 2)
+        c[self._is_heart(P)] = np.array([255, 60, 80.])
+        return c
+    def slice_colors(self, P):
+        c = Lungs.slice_colors(self, P)
+        c[self._is_heart(P)] = np.array([255, 50, 70.]) * 2.0
+        return c
+
 REGISTRY = {"heart": Heart, "eye": Eye, "lungs": Lungs, "rbc": RBC, "skin": Skin, "bone": Bone, "brain": Brain, "bacteria": Bacteria, "dna": DNA, "neuron": Neuron, "tongue": Tongue, "spine": Spine,
-            "kidney": Kidney, "stapes": Stapes, "gut": Gut, "liver": Liver, "tooth": Tooth}
+            "kidney": Kidney, "stapes": Stapes, "gut": Gut, "liver": Liver, "tooth": Tooth, "lungs_lr": LungsLR}
 _cache = {}
 def get(name, seed=7):
     if name not in _cache: _cache[name] = REGISTRY[name](np.random.default_rng(seed + hash(name) % 97))

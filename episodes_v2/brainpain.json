@@ -1,0 +1,76 @@
+{
+ "id": "v2_brainpain",
+ "organ": "brain",
+ "seed": 67,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "BrainFacts.org (Society for Neuroscience), Why Doesn't the Brain Have Nociceptors? (2021) ('The brain doesn't have nociceptors.'; 'Many structures in our head have nociceptors, including blood vessels, muscles, the nerves in our face and neck, and the meninges.'; 'Patients are sedated while the skull is being removed and later reattached but are awakened in between.') — https://www.brainfacts.org/thinking-sensing-and-behaving/pain/2021/why-doesnt-the-brain-have-nociceptors-020321",
+  "Mayo Clinic, Awake brain surgery ('The brain itself does not feel pain') — https://www.mayoclinic.org/tests-procedures/awake-brain-surgery/about/pac-20384913"
+ ],
+ "scenes": [
+  {
+   "say": "Can your brain feel pain? Answer before I do.",
+   "visual": {
+    "type": "heart3d",
+    "title": "CAN IT HURT?",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "No. Brain tissue has no pain receptors.",
+   "visual": {
+    "type": "heart3d",
+    "title": "NO PAIN RECEPTORS"
+   }
+  },
+  {
+   "say": "That's why some people stay awake during brain surgery.",
+   "visual": {
+    "type": "heart3d",
+    "title": "AWAKE SURGERY"
+   }
+  },
+  {
+   "say": "So why does a headache hurt so much?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Because the parts around your brain do feel pain. Blood vessels, muscles, and the meninges that wrap it.",
+   "visual": {
+    "type": "heart3d",
+    "title": "IT'S THE WRAPPING"
+   }
+  },
+  {
+   "say": "So what does an awake patient actually feel?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "They're sedated while the skull is opened, then woken up for the middle part.",
+   "visual": {
+    "type": "heart3d",
+    "title": "SEDATED, THEN AWAKE"
+   }
+  },
+  {
+   "say": "And when surgeons touch the brain itself, it doesn't hurt.",
+   "visual": {
+    "type": "cutaway",
+    "value": "NO PAIN",
+    "label": "IN THE BRAIN ITSELF"
+   }
+  },
+  {
+   "say": "So the next time you have a headache, ask yourself",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

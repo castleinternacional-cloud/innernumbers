@@ -1,0 +1,81 @@
+{
+ "id": "v2_longcell",
+ "organ": "neuron",
+ "seed": 66,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "BioNumbers 104901, citing Fletcher & Theriot (2004), Phys Biol 1:T1–T10 ('The longest neuron in the human body has a single threadlike projection (the axon), a few micrometers in diameter, that reaches from the base of the spine to the foot, a distance of up to one meter') — https://bionumbers.hms.harvard.edu/bionumber.aspx?id=104901",
+  "BioNumbers 109548, citing Marguerat & Bähler (2012), Trends Genet 28:560 ('small lymphocytes approximately 7µm in diameter ... giant neurons that can stretch over 1 m to the tips of their axons') — https://bionumbers.hms.harvard.edu/bionumber.aspx?id=109548"
+ ],
+ "scenes": [
+  {
+   "say": "One single cell in your body can be about a meter long.",
+   "visual": {
+    "type": "heart3d",
+    "title": "ONE CELL. ONE METER.",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "It's a nerve cell, running from the base of your spine down to your foot.",
+   "visual": {
+    "type": "heart3d",
+    "title": "SPINE TO FOOT"
+   }
+  },
+  {
+   "say": "Up to one meter, in one cell.",
+   "visual": {
+    "type": "counter",
+    "value": 1,
+    "label": "METER, ONE CELL",
+    "note": "base of spine to foot"
+   }
+  },
+  {
+   "say": "So how thick is it?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Its long thread is only a few micrometers wide.",
+   "visual": {
+    "type": "heart3d",
+    "title": "A FEW MICROMETERS",
+    "sub": "wide"
+   }
+  },
+  {
+   "say": "For scale, a small white blood cell is about seven micrometers across.",
+   "visual": {
+    "type": "counter",
+    "value": 7,
+    "label": "MICROMETERS ACROSS",
+    "note": "a small white blood cell"
+   }
+  },
+  {
+   "say": "So how can one cell stretch that far?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "The cell body stays near your spine. Only its thin cable, the axon, makes the whole trip.",
+   "visual": {
+    "type": "cutaway",
+    "value": "THE AXON",
+    "label": "ONE THIN CABLE"
+   }
+  },
+  {
+   "say": "Which is how",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

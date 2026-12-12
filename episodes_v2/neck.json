@@ -1,0 +1,80 @@
+{
+ "id": "v2_neck",
+ "organ": "spine",
+ "seed": 61,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Cleveland Clinic, Cervical Spine ('Your cervical spine — the neck area of your spine — consists of seven stacked bones called vertebrae'; 'your first seven bones (C1-C7)') — https://my.clevelandclinic.org/health/body/22278-cervical-spine",
+  "Danowitz & Solounias (2015), The Cervical Osteology of Okapia johnstoni and Giraffa camelopardalis, PLoS ONE 10(8):e0136552 ('we treat the giraffe as a typical mammal with 7 cervical vertebrae') — https://pmc.ncbi.nlm.nih.gov/articles/PMC4547811/"
+ ],
+ "scenes": [
+  {
+   "say": "A giraffe's neck is taller than you. So who has more neck bones?",
+   "visual": {
+    "type": "heart3d",
+    "title": "WHO HAS MORE?",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "Almost everyone says the giraffe. Wrong.",
+   "visual": {
+    "type": "heart3d",
+    "title": "WRONG"
+   }
+  },
+  {
+   "say": "You have seven bones in your neck.",
+   "visual": {
+    "type": "counter",
+    "value": 7,
+    "label": "BONES IN YOUR NECK"
+   }
+  },
+  {
+   "say": "A giraffe? Also seven.",
+   "visual": {
+    "type": "counter",
+    "value": 7,
+    "label": "IN A GIRAFFE'S NECK",
+    "note": "PLoS ONE, 2015"
+   }
+  },
+  {
+   "say": "So how does a giraffe get a neck that long?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Same number of bones. Each one is just much, much longer.",
+   "visual": {
+    "type": "heart3d",
+    "title": "SAME COUNT",
+    "sub": "much longer bones"
+   }
+  },
+  {
+   "say": "So what's holding up your head right now?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "The top seven bones of your spine, C one to C seven, stacked one on top of the other.",
+   "visual": {
+    "type": "cutaway",
+    "value": "C1 – C7",
+    "label": "YOUR NECK"
+   }
+  },
+  {
+   "say": "So next time you look up at a giraffe, remember",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

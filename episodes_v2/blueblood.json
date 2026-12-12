@@ -1,0 +1,78 @@
+{
+ "id": "v2_blueblood",
+ "organ": "rbc",
+ "seed": 65,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Christopher Baird, West Texas A&M University, Why are veins blue? ('Blood is always red.'; 'Venous blood is dark red and not blue.'; 'Skin scatters a lot of the red portion of white light before it can reflect off the blood, leaving the blue light to reflect off the blood and back to our eyes.') — https://wtamu.edu/~cbaird/sq/2012/12/18/why-are-veins-blue/",
+  "Kienle et al. (1996), Why do veins appear blue? A new look at an old question, Applied Optics 35(7):1151 — https://doi.org/10.1364/AO.35.001151",
+  "Arizona State University, Ask A Biologist, Is blood blue? — https://askabiologist.asu.edu/questions/is-blood-blue"
+ ],
+ "scenes": [
+  {
+   "say": "Your veins look blue. Your blood has never been blue.",
+   "visual": {
+    "type": "heart3d",
+    "title": "NEVER BLUE",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "Human blood is always red.",
+   "visual": {
+    "type": "heart3d",
+    "title": "ALWAYS RED"
+   }
+  },
+  {
+   "say": "Blood in your veins is just a darker red.",
+   "visual": {
+    "type": "heart3d",
+    "title": "DARK RED",
+    "sub": "not blue"
+   }
+  },
+  {
+   "say": "So why do your veins look blue?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Your skin scatters away a lot of the red light before it can reach the blood.",
+   "visual": {
+    "type": "heart3d",
+    "title": "SKIN SCATTERS RED"
+   }
+  },
+  {
+   "say": "So what makes it back to your eyes?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Mostly the blue light.",
+   "visual": {
+    "type": "heart3d",
+    "title": "BLUE BOUNCES BACK"
+   }
+  },
+  {
+   "say": "So the vein looks blue, while every cell inside it stays red.",
+   "visual": {
+    "type": "cutaway",
+    "value": "STILL RED",
+    "label": "INSIDE EVERY VEIN"
+   }
+  },
+  {
+   "say": "So remember",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}
