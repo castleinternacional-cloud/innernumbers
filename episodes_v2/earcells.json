@@ -1,0 +1,78 @@
+{
+ "id": "v2_earcells",
+ "organ": "cochlea",
+ "seed": 59,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "NIDCD (NIH) Noisy Planet, Scientists grow hair cells ('Although fish and birds can replace damaged hair cells, mammals, including humans, cannot.'; 'Our hair cells can be damaged or destroyed by exposure to loud noise, injury, and certain medications.') — https://noisyplanet.nidcd.nih.gov/have-you-heard/grow-hair-cells",
+  "Stanford Medicine Ear Institute, Hearing and hair cells (loud noise bends the stereocilia too far and can kill the hair cell; 'cochlear hair cells can not grow back', so the loss is permanent) — https://med.stanford.edu/ohns/OHNS-healthcare/earinstitute/conditions-we-treat/hearing-hair-cell.html"
+ ],
+ "scenes": [
+  {
+   "say": "Your skin heals. Your bones heal. But some cells in your ear never come back.",
+   "visual": {
+    "type": "heart3d",
+    "title": "NEVER COME BACK",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "They're called hair cells, deep inside your inner ear.",
+   "visual": {
+    "type": "heart3d",
+    "title": "HAIR CELLS",
+    "sub": "inside your inner ear"
+   }
+  },
+  {
+   "say": "Loud noise can bend them too far, and they die.",
+   "visual": {
+    "type": "heart3d",
+    "title": "LOUD NOISE KILLS THEM"
+   }
+  },
+  {
+   "say": "So can't your body just grow new ones?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Fish can. Birds can. Humans can't.",
+   "visual": {
+    "type": "heart3d",
+    "title": "BIRDS CAN. YOU CAN'T."
+   }
+  },
+  {
+   "say": "So what happens when they're gone?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Zero grow back. That hearing loss is permanent.",
+   "visual": {
+    "type": "counter",
+    "value": 0,
+    "label": "HAIR CELLS GROW BACK"
+   }
+  },
+  {
+   "say": "They live inside this spiral, the cochlea, turning sound into signals.",
+   "visual": {
+    "type": "cutaway",
+    "value": "THE COCHLEA",
+    "label": "WHERE THEY LIVE"
+   }
+  },
+  {
+   "say": "So the next time the music's too loud, remember:",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

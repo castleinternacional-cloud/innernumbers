@@ -1,0 +1,78 @@
+{
+ "id": "v2_gutneurons",
+ "organ": "gut",
+ "seed": 37,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Johns Hopkins Medicine, The Brain-Gut Connection ('The ENS is two thin layers of more than 100 million nerve cells lining your gastrointestinal tract from esophagus to rectum.'; 'your second brain'; 'Its main role is controlling digestion, from swallowing to the release of enzymes that break down food'; 'doesn't seem capable of thought as we know it, but it communicates back and forth with our big brain') — https://www.hopkinsmedicine.org/health/wellness-and-prevention/the-brain-gut-connection"
+ ],
+ "scenes": [
+  {
+   "say": "You think all your nerve cells are in your head. Over a hundred million aren't.",
+   "visual": {
+    "type": "heart3d",
+    "title": "NOT ALL IN YOUR HEAD",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "Your gut is lined with more than a hundred million nerve cells.",
+   "visual": {
+    "type": "counter",
+    "value": 100000000,
+    "label": "NERVE CELLS IN YOUR GUT",
+    "suffix": "+"
+   }
+  },
+  {
+   "say": "Two thin layers, from your esophagus all the way down.",
+   "visual": {
+    "type": "heart3d",
+    "title": "ESOPHAGUS TO RECTUM"
+   }
+  },
+  {
+   "say": "Scientists call it your second brain. So can it think?",
+   "visual": {
+    "type": "heart3d",
+    "title": "SECOND BRAIN?"
+   }
+  },
+  {
+   "say": "Not like you do. But it runs your digestion.",
+   "visual": {
+    "type": "heart3d",
+    "title": "IT RUNS DIGESTION"
+   }
+  },
+  {
+   "say": "So why does your gut seem to have feelings?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Because it talks back and forth with your brain.",
+   "visual": {
+    "type": "heart3d",
+    "title": "IT TALKS BACK"
+   }
+  },
+  {
+   "say": "Open the gut, and that second brain lines the whole tube.",
+   "visual": {
+    "type": "cutaway",
+    "value": "2ND BRAIN",
+    "label": "LINING THE WHOLE TUBE"
+   }
+  },
+  {
+   "say": "So the next time you get a gut feeling, remember:",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

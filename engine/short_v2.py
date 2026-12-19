@@ -65,7 +65,7 @@ def sc_counter(sc, t, lt):
     p, c, _ = organ_screen(organ_of(sc), t, scale=200, cy=H * 0.56)
     v = sc["visual"]; target = v["value"]; dur = sc["_dur"]
     def ov(d):
-        x = ease(lt / max(0.5, min(1.6, dur * 0.6))); dec = v.get("decimals", 0); raw = target * (1 - (1 - x) ** 3)
+        x = ease(lt / max(0.5, min(1.6, dur * 0.6))); dec = v.get("decimals", 0); f0 = v.get("from", 0); raw = f0 + (target - f0) * (1 - (1 - x) ** 3)
         txt = f"{raw:,.{dec}f}" if dec else f"{int(round(raw)):,}"
         fit_text(d, v.get("prefix", "") + txt + v.get("suffix", ""), H * 0.27, 190, (255, 255, 255))
         d.text((W / 2, H * 0.27 + 130), v.get("label", ""), font=font(FBo, 54), fill=(255, 210, 225), anchor="mm")

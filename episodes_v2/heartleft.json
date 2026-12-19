@@ -1,0 +1,77 @@
+{
+ "id": "v2_heartleft",
+ "organ": "heart",
+ "seed": 71,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Cleveland Clinic, Heart ('It sits slightly behind and to the left of your sternum (breastbone), which is in the middle of your chest.'; 'It sits between your right and left lungs.'; 'about the same size as your fist'; 'an adult's heart weighs about 10 ounces') — https://my.clevelandclinic.org/health/body/21704-heart"
+ ],
+ "scenes": [
+  {
+   "say": "Put your hand on your heart. Most people get this wrong.",
+   "visual": {
+    "type": "heart3d",
+    "title": "WHERE IS IT?",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "Most people put it way too far to the left.",
+   "visual": {
+    "type": "heart3d",
+    "title": "TOO FAR LEFT"
+   }
+  },
+  {
+   "say": "Your heart sits behind your breastbone, in the middle of your chest. Just slightly left.",
+   "visual": {
+    "type": "heart3d",
+    "title": "BEHIND THE BREASTBONE"
+   }
+  },
+  {
+   "say": "So what's on each side of it?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Your lungs. It sits right between them.",
+   "visual": {
+    "type": "heart3d",
+    "title": "BETWEEN YOUR LUNGS"
+   }
+  },
+  {
+   "say": "And how big is it?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "About ten ounces. Roughly the size of your fist.",
+   "visual": {
+    "type": "counter",
+    "value": 10,
+    "label": "OUNCES",
+    "note": "about the size of your fist"
+   }
+  },
+  {
+   "say": "Open it up, and this fist-sized pump is right in the middle of you.",
+   "visual": {
+    "type": "cutaway",
+    "value": "THE MIDDLE",
+    "label": "JUST SLIGHTLY LEFT"
+   }
+  },
+  {
+   "say": "So move your hand to the center, and",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

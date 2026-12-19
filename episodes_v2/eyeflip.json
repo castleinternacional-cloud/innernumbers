@@ -1,0 +1,78 @@
+{
+ "id": "v2_eyeflip",
+ "organ": "eye",
+ "seed": 47,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "MedlinePlus (NIH), Eye anatomy video ('This double bending, though, has reversed the image and turned it upside down.'; 'Fortunately, the image is turned right side up in the brain.'; image regains its proper perspective in the occipital lobe) — https://medlineplus.gov/ency/anatomyvideos/000109.htm"
+ ],
+ "scenes": [
+  {
+   "say": "Your eyes see everything upside down. You've just never noticed.",
+   "visual": {
+    "type": "heart3d",
+    "title": "UPSIDE DOWN",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "Light bends through your cornea, then bends again through your lens.",
+   "visual": {
+    "type": "heart3d",
+    "title": "CORNEA, THEN LENS"
+   }
+  },
+  {
+   "say": "Two bends, and the image lands flipped on the back of your eye.",
+   "visual": {
+    "type": "counter",
+    "value": 2,
+    "label": "BENDS OF LIGHT",
+    "note": "cornea + lens"
+   }
+  },
+  {
+   "say": "So why doesn't the world look upside down?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Because your brain turns it right side up.",
+   "visual": {
+    "type": "heart3d",
+    "title": "YOUR BRAIN FLIPS IT"
+   }
+  },
+  {
+   "say": "So where does that happen?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "At the very back of your brain, in the occipital lobe.",
+   "visual": {
+    "type": "heart3d",
+    "title": "OCCIPITAL LOBE",
+    "sub": "the back of your brain"
+   }
+  },
+  {
+   "say": "Cut the eye open: cornea, lens, retina. The picture lands upside down.",
+   "visual": {
+    "type": "cutaway",
+    "value": "UPSIDE DOWN",
+    "label": "ON YOUR RETINA"
+   }
+  },
+  {
+   "say": "So everything you're watching right now?",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

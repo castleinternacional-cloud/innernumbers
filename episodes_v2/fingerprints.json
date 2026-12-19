@@ -1,0 +1,89 @@
+{
+ "id": "v2_fingerprints",
+ "organ": "skin",
+ "seed": 29,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "MedlinePlus Genetics (NIH), Are fingerprints determined by genetics? ('Even identical twins, who have the same DNA, have different fingerprints.'; 'The basic size, shape, and spacing of dermatoglyphs appear to be influenced by genetic factors.'; finer details influenced by 'the environment inside the womb'; 'The ridges begin to develop during the third month of fetal development, and they are fully formed by the sixth month.') — https://medlineplus.gov/genetics/understanding/traits/fingerprints/"
+ ],
+ "scenes": [
+  {
+   "say": "Identical twins share the same DNA. So do they share fingerprints?",
+   "visual": {
+    "type": "heart3d",
+    "title": "SAME PRINTS?",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "No. Even identical twins have different fingerprints.",
+   "visual": {
+    "type": "heart3d",
+    "title": "DIFFERENT"
+   }
+  },
+  {
+   "say": "So if DNA doesn't draw them, what does?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Genes set the basic size, shape and spacing of the ridges.",
+   "visual": {
+    "type": "heart3d",
+    "title": "GENES: THE OUTLINE"
+   }
+  },
+  {
+   "say": "But the fine details come from the womb itself.",
+   "visual": {
+    "type": "heart3d",
+    "title": "WOMB: THE DETAILS"
+   }
+  },
+  {
+   "say": "So when does it happen?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "The ridges start forming in the third month of pregnancy, and they're done by the sixth.",
+   "visual": {
+    "type": "bars",
+    "title": "RIDGES FORM",
+    "show": 2,
+    "unit": "",
+    "items": [
+     [
+      "START",
+      3,
+      "month"
+     ],
+     [
+      "DONE",
+      6,
+      "month"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Same DNA, same womb, and still one of a kind.",
+   "visual": {
+    "type": "cutaway",
+    "value": "ONE OF A KIND",
+    "label": "EVEN FOR TWINS"
+   }
+  },
+  {
+   "say": "No two prints match. Not even when",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

@@ -1,82 +1,85 @@
 {
  "id": "v2_dna",
  "organ": "dna",
- "seed": 22,
+ "seed": 91,
  "voice": "am_michael",
  "speed": 1.05,
  "captions": "d4y",
+ "sources": [
+  "NHGRI (NIH), Human Genomic Variation fact sheet ('It is frequently stated that any two peoples' genomes are ~99.9% identical to one another.'; 'In reality, any two peoples' genomes are, on average, ~99.6% identical and ~0.4% different.'; single-nucleotide differences occur 'once every 1,300 nucleotides or so') — https://www.genome.gov/about-genomics/educational-resources/fact-sheets/human-genomic-variation"
+ ],
  "scenes": [
   {
-   "say": "Inside almost every cell you have, there's two meters of thread.",
+   "say": "You've heard humans share ninety nine point nine percent of their DNA. Not quite.",
+   "visual": {
+    "type": "counter",
+    "value": 99.9,
+    "label": "THE FAMOUS NUMBER",
+    "decimals": 1,
+    "suffix": "%",
+    "camera": "push_in",
+    "from": 90
+   }
+  },
+  {
+   "say": "The real average is about ninety nine point six.",
+   "visual": {
+    "type": "counter",
+    "value": 99.6,
+    "label": "ANY TWO PEOPLE",
+    "decimals": 1,
+    "suffix": "%",
+    "from": 99.9
+   }
+  },
+  {
+   "say": "So where did the extra difference hide?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "That old number only counted single letter changes, about one in thirteen hundred.",
+   "visual": {
+    "type": "counter",
+    "value": 1300,
+    "label": "LETTERS",
+    "prefix": "1 IN "
+   }
+  },
+  {
+   "say": "But DNA also differs in bigger chunks.",
    "visual": {
     "type": "heart3d",
-    "title": "2 METERS",
-    "sub": "in one cell",
-    "camera": "push_in"
+    "title": "BIGGER CHUNKS TOO"
    }
   },
   {
-   "say": "It's DNA. Stretched end to end, about two meters of it, in a single cell.",
-   "visual": {
-    "type": "counter",
-    "value": 2,
-    "label": "OF DNA IN ONE CELL",
-    "suffix": " m",
-    "note": "stretched end to end"
-   }
-  },
-  {
-   "say": "And it's packed into a nucleus about ten micrometers wide.",
-   "visual": {
-    "type": "counter",
-    "value": 10,
-    "label": "NUCLEUS WIDTH",
-    "suffix": " µm",
-    "note": "a hundredth of a millimeter"
-   }
-  },
-  {
-   "say": "So how much longer is the thread than the box it lives in?",
+   "say": "So how different are you from a stranger?",
    "visual": {
     "type": "heart3d"
    }
   },
   {
-   "say": "About two hundred thousand times longer.",
+   "say": "About zero point four percent.",
    "visual": {
     "type": "counter",
-    "value": 200000,
-    "label": "LONGER THAN ITS NUCLEUS",
-    "suffix": "×",
-    "note": "2 m ÷ 10 µm"
+    "value": 0.4,
+    "label": "DIFFERENT",
+    "decimals": 1,
+    "suffix": "%"
    }
   },
   {
-   "say": "If the nucleus were a basketball, the DNA inside would be forty eight kilometers long.",
-   "visual": {
-    "type": "counter",
-    "value": 48,
-    "label": "OF THREAD IN A BASKETBALL",
-    "suffix": " km",
-    "note": "same ratio, scaled up"
-   }
-  },
-  {
-   "say": "And what's written on all that thread?",
-   "visual": {
-    "type": "heart3d"
-   }
-  },
-  {
-   "say": "About three billion letters from each parent. Six billion in every cell, paired up like the rungs of a ladder.",
+   "say": "Unzip your DNA, and that zero point four percent is in the letters themselves.",
    "visual": {
     "type": "cutaway",
-    "value": "6 BILLION",
-    "label": "LETTERS IN EVERY CELL"
+    "value": "0.4%",
+    "label": "IN THE LETTERS"
    }
   },
   {
-   "say": "All of it folded, right now.",
+   "say": "So the next time someone tells you",
    "visual": {
     "type": "end"
    }

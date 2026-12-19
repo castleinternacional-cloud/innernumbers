@@ -576,8 +576,38 @@ class LungsLR(Lungs):
         c[self._is_heart(P)] = np.array([255, 50, 70.]) * 2.0
         return c
 
+# ------------------------------------------------------------------ cochlea (snail spiral seen face-on, hair-cell row on the inner edge)
+class Cochlea(Organ):
+    name = "cochlea"; pal = ((120, 200, 255), (150, 110, 255), (255, 120, 200)); view_rot = 0.0; view_tilt = 0.25
+    labels = [("COCHLEA", (0.95, 0.0), 1), ("HAIR CELLS", (-0.66, 0.0), -1), ("NERVE", (0.0, 0.05), 0)]
+    TH = 2.5 * 2 * np.pi
+    def _r(self, th): return 0.95 - 0.75 * th / self.TH
+    def _tr(self, th): return 0.12 * self._r(th) / 0.95 + 0.035
+    def _path(self):
+        th = np.linspace(0, self.TH, 220); r = self._r(th)
+        return np.stack([r * np.cos(th), 0.45 * th / self.TH - 0.22, r * np.sin(th)], 1), self._tr(th)
+    def build(self, rng):
+        path, tr = self._path()
+        nerve_s = _tube(rng, [[0, 0.3, 0], [0, 0.9, 0]], 500, 0.09)
+        nerve_v = _tube(rng, [[0, 0.3, 0], [0, 0.9, 0]], 300, 0.08, False)
+        s = np.concatenate([_tube(rng, path, NS - 500, tr), nerve_s])
+        v = np.concatenate([_tube(rng, path, N - NS - 300, tr, False), nerve_v])
+        return s * 1.1, v * 1.1
+    def pulse(self, t): return 1.0 + 0.015 * math.sin(t * 7) * math.exp(-((t * 0.9) % 1.0) * 3)
+    def slice_colors(self, P):
+        x, z = P[:, 0] / 1.1, P[:, 2] / 1.1
+        rho = np.sqrt(x ** 2 + z ** 2); th0 = np.mod(np.arctan2(z, x), 2 * np.pi)
+        cand = th0[:, None] + 2 * np.pi * np.arange(3)[None, :]
+        cand = np.clip(cand, 0, self.TH)
+        dr = rho[:, None] - self._r(cand); k = np.argmin(np.abs(dr), 1)
+        d = dr[np.arange(len(P)), k]; trr = self._tr(cand[np.arange(len(P)), k])
+        c = np.tile(np.array([90, 150, 255.]) * 1.4, (len(P), 1))
+        hair = (d < -0.25 * trr) & (d > -0.75 * trr); c[hair] = np.array([255, 230, 120.]) * 2.0
+        c[rho < 0.12] = np.array([255, 140, 200.]) * 1.6
+        return c
+
 REGISTRY = {"heart": Heart, "eye": Eye, "lungs": Lungs, "rbc": RBC, "skin": Skin, "bone": Bone, "brain": Brain, "bacteria": Bacteria, "dna": DNA, "neuron": Neuron, "tongue": Tongue, "spine": Spine,
-            "kidney": Kidney, "stapes": Stapes, "gut": Gut, "liver": Liver, "tooth": Tooth, "lungs_lr": LungsLR}
+            "kidney": Kidney, "stapes": Stapes, "gut": Gut, "liver": Liver, "tooth": Tooth, "lungs_lr": LungsLR, "cochlea": Cochlea}
 _cache = {}
 def get(name, seed=7):
     if name not in _cache: _cache[name] = REGISTRY[name](np.random.default_rng(seed + hash(name) % 97))

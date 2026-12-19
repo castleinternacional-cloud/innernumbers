@@ -1,0 +1,100 @@
+{
+ "id": "v2_alveoli",
+ "organ": "lungs",
+ "seed": 83,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Tsuda, Henry & Butler (2008), Gas and aerosol mixing in the acinus, Respir Physiol Neurobiol ('The total number of alveoli in an average lung has been traditionally taken to be 300 million (Weibel et al., 1963). However, Ochs et al. (2004) in a study of six adult human lungs found the mean number to be 480 million (range: 274-790 million).'; alveolar wall surface area ~130 m², Gehr et al. 1978) — https://pmc.ncbi.nlm.nih.gov/articles/PMC3386788/",
+  "Ochs et al. (2004), The number of alveoli in the human lung, Am J Respir Crit Care Med 169:120–124 — https://pubmed.ncbi.nlm.nih.gov/14512270/ (via BioNumbers 101476: https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101476)"
+ ],
+ "scenes": [
+  {
+   "say": "Your lungs hold about four hundred eighty million tiny air sacs.",
+   "visual": {
+    "type": "counter",
+    "value": 480,
+    "label": "MILLION AIR SACS",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "For decades, textbooks said three hundred million.",
+   "visual": {
+    "type": "counter",
+    "value": 300,
+    "label": "MILLION",
+    "note": "the old textbook number"
+   }
+  },
+  {
+   "say": "Then researchers actually counted them, in six adult lungs.",
+   "visual": {
+    "type": "heart3d",
+    "title": "THEY COUNTED",
+    "sub": "six adult lungs"
+   }
+  },
+  {
+   "say": "So what did they find?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "An average of four hundred eighty million. One person had almost eight hundred million.",
+   "visual": {
+    "type": "bars",
+    "title": "AIR SACS (MILLIONS)",
+    "show": 3,
+    "items": [
+     [
+      "OLD",
+      300,
+      "textbook"
+     ],
+     [
+      "AVERAGE",
+      480,
+      "counted"
+     ],
+     [
+      "MOST",
+      790,
+      "one person"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "So why so many?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Every sac is a surface for oxygen. Their walls cover about a hundred and thirty square meters.",
+   "visual": {
+    "type": "counter",
+    "value": 130,
+    "label": "OF AIR SAC WALLS",
+    "suffix": " m²"
+   }
+  },
+  {
+   "say": "Cut a lung open, and it's a sponge, not a balloon.",
+   "visual": {
+    "type": "cutaway",
+    "value": "A SPONGE",
+    "label": "NOT A BALLOON"
+   }
+  },
+  {
+   "say": "Every breath you take fills them, because",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}
