@@ -1,0 +1,88 @@
+{
+ "id": "v2_dnadiff",
+ "organ": "dna",
+ "seed": 91,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "NHGRI (NIH), Human Genomic Variation fact sheet ('It is frequently stated that any two peoples' genomes are ~99.9% identical to one another.'; 'In reality, any two peoples' genomes are, on average, ~99.6% identical and ~0.4% different.'; single-nucleotide differences occur 'once every 1,300 nucleotides or so') — https://www.genome.gov/about-genomics/educational-resources/fact-sheets/human-genomic-variation"
+ ],
+ "scenes": [
+  {
+   "say": "You've heard humans share ninety nine point nine percent of their DNA. Not quite.",
+   "visual": {
+    "type": "counter",
+    "value": 99.9,
+    "label": "THE FAMOUS NUMBER",
+    "decimals": 1,
+    "suffix": "%",
+    "camera": "push_in",
+    "from": 90
+   }
+  },
+  {
+   "say": "The real average is about ninety nine point six.",
+   "visual": {
+    "type": "counter",
+    "value": 99.6,
+    "label": "ANY TWO PEOPLE",
+    "decimals": 1,
+    "suffix": "%",
+    "from": 99.9
+   }
+  },
+  {
+   "say": "So where did the extra difference hide?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "That old number only counted single letter changes, about one in thirteen hundred.",
+   "visual": {
+    "type": "counter",
+    "value": 1300,
+    "label": "LETTERS",
+    "prefix": "1 IN "
+   }
+  },
+  {
+   "say": "But DNA also differs in bigger chunks.",
+   "visual": {
+    "type": "heart3d",
+    "title": "BIGGER CHUNKS TOO"
+   }
+  },
+  {
+   "say": "So how different are you from a stranger?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "About zero point four percent.",
+   "visual": {
+    "type": "counter",
+    "value": 0.4,
+    "label": "DIFFERENT",
+    "decimals": 1,
+    "suffix": "%"
+   }
+  },
+  {
+   "say": "Unzip your DNA, and that zero point four percent is in the letters themselves.",
+   "visual": {
+    "type": "cutaway",
+    "value": "0.4%",
+    "label": "IN THE LETTERS"
+   }
+  },
+  {
+   "say": "So the next time someone tells you",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}
