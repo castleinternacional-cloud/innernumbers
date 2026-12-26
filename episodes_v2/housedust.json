@@ -1,0 +1,80 @@
+{
+ "id": "v2_housedust",
+ "organ": "skin",
+ "seed": 65,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "American Chemical Society via ScienceDaily (2009), Answering that age-old lament: Where does all this dust come from? (Layton & Beamer model: 'over 60 percent of house dust originates outdoors'; dust includes dead skin, carpet and furniture fibers, tracked-in soil and airborne particles) — https://www.sciencedaily.com/releases/2009/10/091028114023.htm",
+  "Live Science, Is house dust mostly dead skin? ('The commonly cited number that 70% or 80% of house dust is human skin is likely not true for most houses.') — https://www.livescience.com/32337-is-house-dust-mostly-dead-skin.html"
+ ],
+ "scenes": [
+  {
+   "say": "Most people think house dust is mostly dead skin. Most people are wrong.",
+   "visual": {
+    "type": "heart3d",
+    "title": "MOSTLY DEAD SKIN?",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "Scientists modeled where the dust in homes really comes from.",
+   "visual": {
+    "type": "heart3d",
+    "title": "WHERE DOES DUST COME FROM?"
+   }
+  },
+  {
+   "say": "More than sixty percent came from outdoors.",
+   "visual": {
+    "type": "counter",
+    "value": 60,
+    "label": "COMES FROM OUTDOORS",
+    "prefix": ">",
+    "suffix": "%",
+    "note": "Layton & Beamer, 2009"
+   }
+  },
+  {
+   "say": "Soil on your shoes, and particles blowing in through doors and windows.",
+   "visual": {
+    "type": "heart3d",
+    "title": "TRACKED IN + BLOWN IN"
+   }
+  },
+  {
+   "say": "So where does your skin go?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Into the mix, with fibers from carpets and furniture.",
+   "visual": {
+    "type": "heart3d",
+    "title": "SKIN + FIBERS + SOIL"
+   }
+  },
+  {
+   "say": "So how much of it is you?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Less than you think. Those flakes come from your top layer, the epidermis.",
+   "visual": {
+    "type": "cutaway",
+    "value": "EPIDERMIS",
+    "label": "WHERE THE FLAKES COME FROM"
+   }
+  },
+  {
+   "say": "So the next time you dust your shelves, remember:",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

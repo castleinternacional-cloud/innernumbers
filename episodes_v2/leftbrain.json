@@ -1,0 +1,98 @@
+{
+ "id": "v2_leftbrain",
+ "organ": "brain",
+ "seed": 64,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "University of Utah Health (2013), Researchers debunk myth of right-brain and left-brain personality traits (resting brain scans of 1,011 people aged 7 to 29, brain divided into 7,000 regions; 'people don't tend to have a stronger left- or right-sided brain network'; some functions such as language lean to one side) — https://uofuhealth.utah.edu/newsroom/news/2013/no-evidence-right-brained-vs-left-brained",
+  "Nielsen JA et al. (2013), An Evaluation of the Left-Brain vs. Right-Brain Hypothesis with Resting State Functional Connectivity MRI, PLOS ONE — https://pubmed.ncbi.nlm.nih.gov/23967180/"
+ ],
+ "scenes": [
+  {
+   "say": "Are you left-brained or right-brained? Neither.",
+   "visual": {
+    "type": "heart3d",
+    "title": "NEITHER",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "Scientists scanned the brains of one thousand and eleven people.",
+   "visual": {
+    "type": "counter",
+    "value": 1011,
+    "label": "BRAINS SCANNED",
+    "note": "ages 7 to 29"
+   }
+  },
+  {
+   "say": "They split every brain into seven thousand regions.",
+   "visual": {
+    "type": "counter",
+    "value": 7000,
+    "label": "BRAIN REGIONS COMPARED"
+   }
+  },
+  {
+   "say": "So did one side win in anyone?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "No. Nobody had a stronger left side or a stronger right side.",
+   "visual": {
+    "type": "heart3d",
+    "title": "NO SIDE WINS"
+   }
+  },
+  {
+   "say": "So are the two halves the same?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Not quite. Some jobs, like language, lean to one side.",
+   "visual": {
+    "type": "heart3d",
+    "title": "SOME JOBS LEAN",
+    "sub": "language: mostly one side"
+   }
+  },
+  {
+   "say": "Cut it open. Two halves, and you use both of them.",
+   "visual": {
+    "type": "cutaway",
+    "value": "TWO HALVES",
+    "label": "YOU USE BOTH",
+    "labels_override": [
+     [
+      "ONE HALF",
+      [
+       -0.5,
+       0.45
+      ],
+      -1
+     ],
+     [
+      "OTHER HALF",
+      [
+       0.5,
+       0.45
+      ],
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "say": "So the next time a quiz asks you:",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

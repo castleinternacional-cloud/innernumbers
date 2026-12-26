@@ -1,0 +1,78 @@
+{
+ "id": "v2_cornea",
+ "organ": "eye",
+ "seed": 63,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "National Eye Institute (NIH), Facts About The Cornea and Corneal Disease ('Unlike most tissues in the body, the cornea contains no blood vessels to nourish or protect it against infection.'; 'the cornea receives its nourishment from the tears and aqueous humor that fills the chamber behind it.') — https://corpora.tika.apache.org/base/docs/govdocs1/621/621032.html",
+  "Cleveland Clinic, Cornea ('Your cornea has six layers.'; tear fluid 'helps the epithelium absorb oxygen from the air.') — https://my.clevelandclinic.org/health/body/21562-cornea"
+ ],
+ "scenes": [
+  {
+   "say": "Almost every tissue in your body is fed by blood. Not this one.",
+   "visual": {
+    "type": "heart3d",
+    "title": "NOT THIS ONE",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "Your cornea, the clear window of your eye, has zero blood vessels.",
+   "visual": {
+    "type": "counter",
+    "value": 0,
+    "label": "BLOOD VESSELS IN YOUR CORNEA"
+   }
+  },
+  {
+   "say": "So how does it stay alive?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "It's fed by your tears, and by the fluid right behind it.",
+   "visual": {
+    "type": "heart3d",
+    "title": "FED BY TEARS",
+    "sub": "and the fluid behind it"
+   }
+  },
+  {
+   "say": "Your tears even help it take oxygen straight from the air.",
+   "visual": {
+    "type": "heart3d",
+    "title": "OXYGEN FROM THE AIR"
+   }
+  },
+  {
+   "say": "So why skip the blood?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "A window full of blood vessels wouldn't be clear.",
+   "visual": {
+    "type": "heart3d",
+    "title": "IT HAS TO STAY CLEAR"
+   }
+  },
+  {
+   "say": "Cut the eye open. Six thin layers at the front, and not one blood vessel.",
+   "visual": {
+    "type": "cutaway",
+    "value": "6 LAYERS",
+    "label": "ZERO BLOOD VESSELS"
+   }
+  },
+  {
+   "say": "So every time you blink, remember:",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "id": "v2_dnadamage",
+ "organ": "dna",
+ "seed": 67,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "BioNumbers (Harvard), Potentially mutagenic lesions in DNA: '~20,000 potentially mutagenic lesions arise per diploid mammalian cell per day' (Preston BD et al. 2010, Semin Cancer Biol 20(5):281-93) — https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112657",
+  "BioNumbers (Harvard), single-strand breaks and spontaneous base losses 'as high as 10^4 per cell per day' (Hoeijmakers JH 2009, DNA damage, aging, and cancer, NEJM 361:1475-85; Lindahl T 1993, Instability and decay of the primary structure of DNA, Nature 362:709-715) — https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112970"
+ ],
+ "scenes": [
+  {
+   "say": "Today, the DNA in just one of your cells will be damaged about twenty thousand times.",
+   "visual": {
+    "type": "counter",
+    "value": 20000,
+    "label": "DNA HITS, PER CELL, PER DAY"
+   }
+  },
+  {
+   "say": "Not in your whole body. In a single cell.",
+   "visual": {
+    "type": "heart3d",
+    "title": "IN ONE CELL",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "Water, oxygen and everyday chemistry keep chipping at it.",
+   "visual": {
+    "type": "heart3d",
+    "title": "WATER + OXYGEN + CHEMISTRY"
+   }
+  },
+  {
+   "say": "So why aren't you falling apart?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Because your cells repair it, all day, every day.",
+   "visual": {
+    "type": "heart3d",
+    "title": "REPAIRED NONSTOP"
+   }
+  },
+  {
+   "say": "So does every break get fixed?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Almost. The few that slip through become mutations, and they build up with age.",
+   "visual": {
+    "type": "heart3d",
+    "title": "A FEW SLIP THROUGH"
+   }
+  },
+  {
+   "say": "Zoom into the helix. Two backbones, and the base pairs that hold your code.",
+   "visual": {
+    "type": "cutaway",
+    "value": "20,000",
+    "label": "HITS TO FIX, EVERY DAY"
+   }
+  },
+  {
+   "say": "So while you sleep tonight, remember:",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

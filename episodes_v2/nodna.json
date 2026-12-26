@@ -1,0 +1,82 @@
+{
+ "id": "v2_nodna",
+ "organ": "rbc",
+ "seed": 66,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Sender R, Fuchs S, Milo R (2016), Revised Estimates for the Number of Human and Bacteria Cells in the Body, PLOS Biology 14(8):e1002533 (about 30 trillion human cells in a reference man; 2.5·10^13 red blood cells; 'The cell count is dominated by red blood cells (84%)'; 'the dominant population of non-nucleated red blood cells') — https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/",
+  "Whitehead Institute (MIT), How red blood cells nuke their nuclei, 2008 ('Unlike the rest of the cells in your body, your red blood cells lack nuclei.'; 'Losing the nucleus enables the red blood cell to contain more oxygen-carrying hemoglobin'; Ji, Jayapal & Lodish 2008, Nature Cell Biology 10(3):314-321) — https://wi.mit.edu/news/how-red-blood-cells-nuke-their-nuclei"
+ ],
+ "scenes": [
+  {
+   "say": "Every cell in your body carries your DNA, right? Not most of them.",
+   "visual": {
+    "type": "heart3d",
+    "title": "NOT MOST OF THEM",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "You're made of about thirty trillion human cells.",
+   "visual": {
+    "type": "counter",
+    "value": 30,
+    "label": "HUMAN CELLS IN YOU",
+    "suffix": " trillion",
+    "note": "reference adult man"
+   }
+  },
+  {
+   "say": "About eighty four percent of them are red blood cells.",
+   "visual": {
+    "type": "counter",
+    "value": 84,
+    "label": "ARE RED BLOOD CELLS",
+    "suffix": "%"
+   }
+  },
+  {
+   "say": "So what's missing inside them?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Their nucleus. As a red blood cell matures, it throws it out, DNA and all.",
+   "visual": {
+    "type": "heart3d",
+    "title": "NO NUCLEUS",
+    "sub": "no DNA inside"
+   }
+  },
+  {
+   "say": "So why would a cell give up its own DNA?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "To make room for hemoglobin, the protein that carries your oxygen.",
+   "visual": {
+    "type": "heart3d",
+    "title": "MORE ROOM FOR OXYGEN"
+   }
+  },
+  {
+   "say": "Cut one open. No nucleus. Just hemoglobin.",
+   "visual": {
+    "type": "cutaway",
+    "value": "NO NUCLEUS",
+    "label": "NO DNA INSIDE"
+   }
+  },
+  {
+   "say": "So next time someone says your DNA is in every cell, ask:",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "id": "v2_residual",
+ "organ": "lungs",
+ "seed": 61,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "OpenStax Anatomy & Physiology 2e, 22.4 The Process of Breathing ('Residual volume (RV) is the air left in the lungs if you exhale as much air as possible.'; 'The residual volume makes breathing easier by preventing the alveoli from collapsing.'; 'TLC is about 6000 mL air for males, and about 4200 mL for females.') — https://med.libretexts.org/Bookshelves/Anatomy_and_Physiology/Anatomy_and_Physiology_2e_(OpenStax)/05%3A_Energy_Maintenance_and_Environmental_Exchange/22%3A_The_Respiratory_System/22.04%3A_The_Process_of_Breathing",
+  "Human Anatomy & Physiology (UEN Pressbooks, based on OpenStax), Respiratory Volumes and Capacities (typical residual volume 1200 mL males, 1100 mL females; 'It is what keeps the lungs open even after we have breathed out all that we can.') — https://uen.pressbooks.pub/anatomyphysiology/chapter/respiratory-volumes-capacities/"
+ ],
+ "scenes": [
+  {
+   "say": "Breathe out as hard as you can. How much air is left in your lungs?",
+   "visual": {
+    "type": "heart3d",
+    "title": "HOW MUCH IS LEFT?",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "Most people say zero.",
+   "visual": {
+    "type": "heart3d",
+    "title": "ZERO?"
+   }
+  },
+  {
+   "say": "Wrong. About one point two liters stays inside.",
+   "visual": {
+    "type": "counter",
+    "value": 1.2,
+    "label": "STILL IN YOUR LUNGS",
+    "decimals": 1,
+    "suffix": " L",
+    "note": "average adult man"
+   }
+  },
+  {
+   "say": "No matter how hard you push, you can't get it out.",
+   "visual": {
+    "type": "heart3d",
+    "title": "YOU CAN'T PUSH IT OUT"
+   }
+  },
+  {
+   "say": "So why does your body keep it?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Completely full, your lungs hold about six liters.",
+   "visual": {
+    "type": "counter",
+    "value": 6,
+    "label": "TOTAL LUNG CAPACITY",
+    "suffix": " L",
+    "note": "average adult man"
+   }
+  },
+  {
+   "say": "So what is that last liter doing?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Holding your tiny air sacs open, so they never collapse flat.",
+   "visual": {
+    "type": "cutaway",
+    "value": "THE LAST LITER",
+    "label": "KEEPS AIR SACS OPEN",
+    "labels_override": [
+     [
+      "BRONCHI",
+      [
+       0.32,
+       0.5
+      ],
+      1
+     ],
+     [
+      "AIR SACS",
+      [
+       -0.65,
+       -0.35
+      ],
+      -1
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Think you can empty your lungs? Go ahead.",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

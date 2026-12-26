@@ -1,0 +1,81 @@
+{
+ "id": "v2_heartsound",
+ "organ": "heart",
+ "seed": 62,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Anatomy and Physiology (Boundless), 17.4C Heart Sounds (S1 'caused by the closure of the mitral and tricuspid atrioventricular (AV) valves at the beginning of ventricular systole'; S2 'caused by the closure of the aortic valve and pulmonary valve at the end of ventricular systole') — https://med.libretexts.org/Bookshelves/Anatomy_and_Physiology/Anatomy_and_Physiology_(Boundless)/17%3A_Cardiovascular_System%3A_The_Heart/17.4%3A_Physiology_of_the_Heart/17.4C%3A_Heart_Sounds",
+  "MedlinePlus (NIH), Heart beat ('These sounds are due to the closing of the valves of the heart.') — https://medlineplus.gov/ency/imagepages/19613.htm"
+ ],
+ "scenes": [
+  {
+   "say": "That thump in your chest isn't your heart muscle. It's doors slamming shut.",
+   "visual": {
+    "type": "heart3d",
+    "title": "NOT THE MUSCLE",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "Your heart has four valves, one-way doors for your blood.",
+   "visual": {
+    "type": "counter",
+    "value": 4,
+    "label": "VALVES IN YOUR HEART",
+    "note": "one-way doors"
+   }
+  },
+  {
+   "say": "Every beat, they slam shut in two pairs.",
+   "visual": {
+    "type": "counter",
+    "value": 2,
+    "label": "SLAMS EVERY BEAT"
+   }
+  },
+  {
+   "say": "So which door makes which sound?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Lub. The two valves between the upper and lower chambers snap shut.",
+   "visual": {
+    "type": "heart3d",
+    "title": "LUB",
+    "sub": "mitral + tricuspid close"
+   }
+  },
+  {
+   "say": "Dub. The two valves that let blood out of the heart snap shut.",
+   "visual": {
+    "type": "heart3d",
+    "title": "DUB",
+    "sub": "aortic + pulmonary close"
+   }
+  },
+  {
+   "say": "So what does the muscle sound like?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Cut it open. The chambers squeeze, but the noise you hear comes from the doors.",
+   "visual": {
+    "type": "cutaway",
+    "value": "LUB-DUB",
+    "label": "= VALVES CLOSING"
+   }
+  },
+  {
+   "say": "So the next time you feel that thump, remember:",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}
