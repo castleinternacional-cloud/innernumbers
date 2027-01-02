@@ -1,0 +1,78 @@
+{
+ "id": "v2_gutlining",
+ "organ": "gut",
+ "seed": 83,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "NIDDK (NIH), Story of Discovery: Intestinal stem cells — 'Every 5 days, the inner lining of the gastrointestinal tract, called the intestinal epithelium, completely renews itself.' — https://www.niddk.nih.gov/news/archive/2017/story-discovery-intestinal-stem-cells",
+  "Henning SJ, von Furstenberg RJ (2016), GI stem cells – new insights into roles in physiology and pathophysiology, J Physiol 594(17):4769-79 — epithelium 'entirely replaced every 3–5 days' — https://pmc.ncbi.nlm.nih.gov/articles/PMC4847377/"
+ ],
+ "scenes": [
+  {
+   "say": "Every five days, the inside of your gut is brand new.",
+   "visual": {
+    "type": "counter",
+    "value": 5,
+    "label": "DAYS TO A NEW GUT LINING"
+   }
+  },
+  {
+   "say": "The whole inner lining of your intestines, replaced.",
+   "visual": {
+    "type": "heart3d",
+    "title": "REPLACED",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "Old cells are shed from the tips, and leave with everything else.",
+   "visual": {
+    "type": "heart3d",
+    "title": "SHED AND FLUSHED"
+   }
+  },
+  {
+   "say": "So why throw it away so fast?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "It lives in digestive juices and trillions of bacteria, so it wears out fast.",
+   "visual": {
+    "type": "heart3d",
+    "title": "IT WEARS OUT"
+   }
+  },
+  {
+   "say": "So who builds the new one?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Stem cells hidden in tiny pits called crypts, dividing nonstop.",
+   "visual": {
+    "type": "heart3d",
+    "title": "STEM CELLS",
+    "sub": "hidden in crypts"
+   }
+  },
+  {
+   "say": "Cut the gut open. Folds, and countless tiny fingers called villi, rebuilt from the bottom up.",
+   "visual": {
+    "type": "cutaway",
+    "value": "5 DAYS",
+    "label": "TO REBUILD THE LINING"
+   }
+  },
+  {
+   "say": "So the gut you had last week? Remember:",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

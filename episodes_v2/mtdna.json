@@ -1,0 +1,77 @@
+{
+ "id": "v2_mtdna",
+ "organ": "dna",
+ "seed": 97,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "NIGMS (NIH) Biomedical Beat, The Maternal Magic of Mitochondria (2020) — 'mitochondrial DNA is usually inherited only from our mothers'; sperm mitochondria 'are almost always destroyed' after fertilization; mtDNA 'contains 37 genes' vs about 20,000 in nuclear DNA — https://biobeat.nigms.nih.gov/2020/05/the-maternal-magic-of-mitochondria",
+  "MedlinePlus Genetics (NIH), Mitochondrial DNA — 'Mitochondrial DNA contains 37 genes'; about 16,500 base pairs — https://medlineplus.gov/genetics/chromosome/mitochondrial-dna"
+ ],
+ "scenes": [
+  {
+   "say": "You got half your DNA from each parent. Except one tiny part.",
+   "visual": {
+    "type": "heart3d",
+    "title": "EXCEPT THIS PART",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "Your mitochondria, your cells' power plants, carry their own loop of DNA.",
+   "visual": {
+    "type": "heart3d",
+    "title": "MITOCHONDRIAL DNA"
+   }
+  },
+  {
+   "say": "It carries just thirty seven genes.",
+   "visual": {
+    "type": "counter",
+    "value": 37,
+    "label": "GENES IN MITOCHONDRIAL DNA"
+   }
+  },
+  {
+   "say": "So who gave it to you?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Almost always, only your mom. Dad's get destroyed after fertilization.",
+   "visual": {
+    "type": "heart3d",
+    "title": "ONLY FROM MOM"
+   }
+  },
+  {
+   "say": "So how far back does it go?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "From her mom, and hers, in one unbroken line.",
+   "visual": {
+    "type": "heart3d",
+    "title": "MOM TO MOM TO MOM"
+   }
+  },
+  {
+   "say": "Zoom in. Your main DNA has about twenty thousand genes. This loop, just thirty seven.",
+   "visual": {
+    "type": "cutaway",
+    "value": "37",
+    "label": "VS ABOUT 20,000 IN THE NUCLEUS"
+   }
+  },
+  {
+   "say": "So if you think you're half mom, half dad, remember:",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

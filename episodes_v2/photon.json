@@ -1,0 +1,82 @@
+{
+ "id": "v2_photon",
+ "organ": "eye",
+ "seed": 71,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Tinsley JN et al. (2016), Direct detection of a single photon by humans, Nature Communications 7:12172 — 30,767 trials, 2,420 single-photon events; probability of correct response 0.516±0.010; 0.56±0.03 when a photon had arrived within the previous ~10 s — https://pmc.ncbi.nlm.nih.gov/articles/PMC4960318/",
+  "Rockefeller University news (2016), Study suggests humans can detect even the smallest units of light — https://www.rockefeller.edu/news/11808-study-suggests-humans-can-detect-even-the-smallest-units-of-light/"
+ ],
+ "scenes": [
+  {
+   "say": "Your eye can detect a single particle of light.",
+   "visual": {
+    "type": "counter",
+    "value": 1,
+    "label": "PHOTON: THE SMALLEST BIT OF LIGHT"
+   }
+  },
+  {
+   "say": "One photon. Nothing smaller exists.",
+   "visual": {
+    "type": "heart3d",
+    "title": "ONE PHOTON",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "In a twenty sixteen study, single photons were fired at people's eyes in total darkness.",
+   "visual": {
+    "type": "heart3d",
+    "title": "TOTAL DARKNESS"
+   }
+  },
+  {
+   "say": "So did they see it?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Barely. Right fifty one point six percent of the time. Guessing gets fifty.",
+   "visual": {
+    "type": "counter",
+    "value": 51.6,
+    "label": "RIGHT ANSWERS (GUESSING = 50%)",
+    "decimals": 1,
+    "suffix": "%"
+   }
+  },
+  {
+   "say": "So was it just luck?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Not quite. If another photon had hit seconds before, they were right fifty six percent.",
+   "visual": {
+    "type": "counter",
+    "value": 56,
+    "label": "RIGHT, IF PRIMED SECONDS BEFORE",
+    "suffix": "%"
+   }
+  },
+  {
+   "say": "Cut the eye open. At the back, the retina, where rod cells can catch a single photon.",
+   "visual": {
+    "type": "cutaway",
+    "value": "1 PHOTON",
+    "label": "CAN TRIGGER A ROD CELL"
+   }
+  },
+  {
+   "say": "So next time you think it's pitch black, remember:",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

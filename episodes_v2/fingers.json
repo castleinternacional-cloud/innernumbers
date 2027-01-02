@@ -1,0 +1,80 @@
+{
+ "id": "v2_fingers",
+ "organ": "hand",
+ "seed": 29,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Cleveland Clinic, Arm Muscles: 'Your forearm muscles control your fingers and thumbs.' — https://my.clevelandclinic.org/health/body/22312-arm-muscles",
+  "Cleveland Clinic, Anatomy of the Hand and Wrist: 34 muscles in each hand; tendons link muscles to bones; flexor tendons curl the fingers — https://my.clevelandclinic.org/health/body/25060-anatomy-of-the-hand-and-wrist",
+  "Johns Hopkins Medicine, Anatomy of the Hand: 14 phalanges in the fingers of each hand (3 per finger, 2 in the thumb) — https://www.hopkinsmedicine.org/health/treatment-tests-and-therapies/anatomy-of-the-hand"
+ ],
+ "scenes": [
+  {
+   "say": "How many muscles are inside your fingers?",
+   "visual": {
+    "type": "heart3d",
+    "title": "HOW MANY MUSCLES?",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "Zero. Not a single one.",
+   "visual": {
+    "type": "counter",
+    "value": 0,
+    "label": "MUSCLES IN YOUR FINGERS"
+   }
+  },
+  {
+   "say": "Each hand has fourteen finger bones, but nothing inside them can pull.",
+   "visual": {
+    "type": "counter",
+    "value": 14,
+    "label": "FINGER BONES, EACH HAND"
+   }
+  },
+  {
+   "say": "So what bends them?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Muscles in your forearm and palm, pulling on long tendons, like strings on a puppet.",
+   "visual": {
+    "type": "heart3d",
+    "title": "LIKE A PUPPET",
+    "sub": "pulled by tendons"
+   }
+  },
+  {
+   "say": "So where's the engine of your grip?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Make a fist and touch your forearm. Feel that moving? That's it.",
+   "visual": {
+    "type": "heart3d",
+    "title": "FEEL YOUR FOREARM"
+   }
+  },
+  {
+   "say": "Cut the hand open. Bones in the fingers, tendons running down, and the muscles up in your arm.",
+   "visual": {
+    "type": "cutaway",
+    "value": "0",
+    "label": "MUSCLES IN YOUR FINGERS"
+   }
+  },
+  {
+   "say": "So next time you type a message, ask yourself:",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

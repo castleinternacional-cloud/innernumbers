@@ -1,0 +1,80 @@
+{
+ "id": "v2_pacemaker",
+ "organ": "heart",
+ "seed": 41,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Cleveland Clinic, Cardiac Conduction System: 'Your sinoatrial (SA) node is your heart's natural pacemaker. It sends the electrical impulses that start your heartbeat.'; the autonomic nervous system controls how quickly or slowly the SA node sends signals; lower parts of the conduction system act as backup pacemaker cells — https://my.clevelandclinic.org/health/body/21648-heart-conduction-system",
+  "Mayo Clinic, Heart rate: What's normal? — normal resting heart rate for adults ranges from 60 to 100 beats per minute — https://www.mayoclinic.org/healthy-lifestyle/fitness/expert-answers/heart-rate/faq-20057979"
+ ],
+ "scenes": [
+  {
+   "say": "You think your brain tells your heart to beat. It doesn't.",
+   "visual": {
+    "type": "heart3d",
+    "title": "NOT YOUR BRAIN",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "Your heart makes its own electricity, in a tiny spot called the S A node.",
+   "visual": {
+    "type": "heart3d",
+    "title": "THE SA NODE",
+    "sub": "your natural pacemaker"
+   }
+  },
+  {
+   "say": "At rest, your heart beats about sixty to one hundred times a minute.",
+   "visual": {
+    "type": "counter",
+    "value": 100,
+    "label": "BEATS PER MINUTE, AT REST",
+    "prefix": "60–",
+    "from": 60
+   }
+  },
+  {
+   "say": "So what does your brain do?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Your nerves just turn the dial: faster, or slower.",
+   "visual": {
+    "type": "heart3d",
+    "title": "FASTER OR SLOWER"
+   }
+  },
+  {
+   "say": "So what if the S A node fails?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Lower down, backup pacemaker cells are ready to take over.",
+   "visual": {
+    "type": "heart3d",
+    "title": "BACKUP PACEMAKERS"
+   }
+  },
+  {
+   "say": "Cut the heart open. The spark starts up top, and spreads down into the ventricles.",
+   "visual": {
+    "type": "cutaway",
+    "value": "60–100",
+    "label": "SPARKS A MINUTE, AT REST"
+   }
+  },
+  {
+   "say": "So the next time your heart races, remember:",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

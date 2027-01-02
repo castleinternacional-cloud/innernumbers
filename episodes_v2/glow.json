@@ -1,0 +1,80 @@
+{
+ "id": "v2_glow",
+ "organ": "skin",
+ "seed": 53,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "Kobayashi M, Kikuchi D, Okamura H (2009), Imaging of ultraweak spontaneous photon emission from human body displaying diurnal rhythm, PLoS ONE 4(7):e6256 — 'The intensity of the light emitted by the body is 1000 times lower than the sensitivity of our naked eyes'; emission peaked in the late afternoon (ca 16:00); highest from the cheeks; thought to originate from free radicals in energy metabolism — https://pmc.ncbi.nlm.nih.gov/articles/PMC2707605/"
+ ],
+ "scenes": [
+  {
+   "say": "Your body is glowing right now. You just can't see it.",
+   "visual": {
+    "type": "heart3d",
+    "title": "YOU ARE GLOWING",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "The light is about a thousand times too weak for your eyes.",
+   "visual": {
+    "type": "counter",
+    "value": 1000,
+    "label": "TIMES TOO WEAK TO SEE",
+    "suffix": "x"
+   }
+  },
+  {
+   "say": "Scientists in Japan filmed it in total darkness.",
+   "visual": {
+    "type": "heart3d",
+    "title": "FILMED IN THE DARK"
+   }
+  },
+  {
+   "say": "So where does the light come from?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "From your cells burning energy. That makes free radicals, which release tiny bits of light.",
+   "visual": {
+    "type": "heart3d",
+    "title": "CELL CHEMISTRY",
+    "sub": "free radicals"
+   }
+  },
+  {
+   "say": "So when do you glow the most?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Around four in the afternoon, and brightest on your face, especially your cheeks.",
+   "visual": {
+    "type": "counter",
+    "value": 4,
+    "label": "WHEN YOU GLOW BRIGHTEST",
+    "suffix": " PM"
+   }
+  },
+  {
+   "say": "Cut into your skin. Layer after layer of cells, all burning energy, all faintly glowing.",
+   "visual": {
+    "type": "cutaway",
+    "value": "1000x",
+    "label": "TOO DIM FOR YOUR EYES"
+   }
+  },
+  {
+   "say": "So even in the dark, remember:",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}

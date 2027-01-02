@@ -606,8 +606,57 @@ class Cochlea(Organ):
         c[rho < 0.12] = np.array([255, 140, 200.]) * 1.6
         return c
 
+# ------------------------------------------------------------------ hand (finger bones + tendons; the muscles sit in the forearm)
+class Hand(Organ):
+    name = "hand"; pal = ((255, 200, 170), (255, 130, 150), (170, 110, 255)); view_rot = 0.0; view_tilt = 0.1
+    labels = [("FINGER BONES", (0.33, 0.75), 1), ("TENDONS", (-0.07, -0.3), -1), ("FOREARM MUSCLES", (0.1, -0.7), 1)]
+    FING = [(-0.36, 0.95), (-0.12, 1.12), (0.12, 1.05), (0.34, 0.82)]   # (x, length) of the 4 fingers
+    def _bones(self):
+        segs = []
+        for x, L in self.FING:
+            base = np.array([x * 0.9, 0, -0.55]); knuck = np.array([x, 0, 0.1])
+            segs.append((base, knuck, 0.055))                               # metacarpal
+            cuts = [0.0, 0.45, 0.75, 1.0]; top = np.array([x * 1.05, 0, 0.1 + L])
+            for a, b in zip(cuts[:-1], cuts[1:]):
+                p0 = knuck + (top - knuck) * (a + 0.03); p1 = knuck + (top - knuck) * (b - 0.03)
+                segs.append((p0, p1, 0.06 - 0.01 * a))                        # 3 phalanges
+        tb = np.array([0.42, 0, -0.6]); tk = np.array([0.66, 0, -0.22]); tt = np.array([0.98, 0, 0.3])
+        segs.append((tb, tk, 0.06)); segs.append((tk + (tt - tk) * 0.03, tk + (tt - tk) * 0.5, 0.06)); segs.append((tk + (tt - tk) * 0.55, tt, 0.055))
+        return segs
+    def build(self, rng):
+        segs = self._bones(); nb = 3600 // len(segs)
+        bones = np.concatenate([_tube(rng, [a, b], nb, r) for a, b, r in segs])
+        carp = rng.normal(size=(500, 3)) * [0.22, 0.05, 0.09] + [0, 0, -0.68]      # wrist bones
+        sk = rng.normal(size=(NS - len(bones) - 500, 3)); sk /= np.linalg.norm(sk, axis=1, keepdims=True)
+        skin = sk * [0.5, 0.14, 0.38] + [0.02, 0, -0.25]                             # palm shell
+        s = np.concatenate([bones, carp, skin])
+        nv = N - len(s); nt = int(nv * 0.6)
+        tend = []
+        for x, L in self.FING + [(0.8, 0.0)]:
+            top = [x * 1.05, 0, 0.1 + L * 0.9] if L else [0.9, 0, 0.2]
+            tend.append((np.array([top, [x * 0.85, 0, 0.1] if L else [0.62, 0, -0.25], [x * 0.35, 0, -0.62], [x * 0.25, 0, -0.85]]) + [0.055, 0, 0]).tolist())
+        tt = np.concatenate([_tube(rng, p, nt // 5, 0.024, False) for p in tend])
+        m = rng.normal(size=(nv - len(tt), 3)); m /= np.linalg.norm(m, axis=1, keepdims=True)
+        mus = m * (rng.uniform(0, 1, (len(m), 1)) ** (1 / 3)) * [0.3, 0.2, 0.42] + [0, 0, -1.08]   # forearm muscle belly
+        return s, np.concatenate([tt, mus])
+    def pulse(self, t): return 1.0 + 0.01 * math.sin(t * 2.0)
+    def slice_colors(self, P):
+        def dseg(a, b):
+            ab = b - a; u = np.clip(((P - a) @ ab) / (ab @ ab), 0, 1)
+            return np.linalg.norm(P - (a + u[:, None] * ab), axis=1)
+        db = np.min([dseg(a, b) for a, b, r in self._bones()], 0)
+        c = np.tile(np.array([255, 215, 90.]) * 1.9, (len(P), 1))                      # tendons
+        mus = ((P[:, 0] / 0.32) ** 2 + (P[:, 1] / 0.22) ** 2 + ((P[:, 2] + 1.08) / 0.44) ** 2) < 1.05
+        c[mus] = np.array([255, 60, 90.]) * 1.6                                          # forearm muscle
+        shell = np.abs(((P[:, 0] - 0.02) / 0.5) ** 2 + (P[:, 1] / 0.14) ** 2 + ((P[:, 2] + 0.25) / 0.38) ** 2 - 1) < 0.08
+        c[shell] = np.array([150, 90, 200.]) * 0.7                                       # palm skin
+        c[db < 0.08] = np.array([245, 245, 255.]) * 2.0                                  # bone
+        carp = (np.abs(P[:, 0]) < 0.5) & (np.abs(P[:, 2] + 0.68) < 0.2) & ~mus & ~shell
+        c[carp & (db >= 0.08)] = np.array([230, 235, 255.]) * 1.6
+        return c
+
 REGISTRY = {"heart": Heart, "eye": Eye, "lungs": Lungs, "rbc": RBC, "skin": Skin, "bone": Bone, "brain": Brain, "bacteria": Bacteria, "dna": DNA, "neuron": Neuron, "tongue": Tongue, "spine": Spine,
-            "kidney": Kidney, "stapes": Stapes, "gut": Gut, "liver": Liver, "tooth": Tooth, "lungs_lr": LungsLR, "cochlea": Cochlea}
+            "kidney": Kidney, "stapes": Stapes, "gut": Gut, "liver": Liver, "tooth": Tooth, "lungs_lr": LungsLR, "cochlea": Cochlea, "hand": Hand}
 _cache = {}
 def get(name, seed=7):
     if name not in _cache: _cache[name] = REGISTRY[name](np.random.default_rng(seed + hash(name) % 97))

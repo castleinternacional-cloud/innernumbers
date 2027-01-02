@@ -1,0 +1,106 @@
+{
+ "id": "v2_exhale",
+ "organ": "lungs",
+ "seed": 17,
+ "voice": "am_michael",
+ "speed": 1.05,
+ "captions": "d4y",
+ "sources": [
+  "LibreTexts, BIO 50 Anatomy and Physiology (Las Positas College), 11.04 A Closer Look at the Air We Breathe — inhaled air 'about 21% oxygen (O2), 0.04% carbon dioxide'; exhaled air 'less oxygen (around 16-17%), much more CO2 (about 4-4.4%)' — https://med.libretexts.org/Courses/Las_Positas_College/BIO_50%3A_Anatomy_and_Physiology_(Zingg)/11%3A_Respiratory_Systems/11.04%3A_A_Closer_Look_at_the_Air_We_Breathe"
+ ],
+ "scenes": [
+  {
+   "say": "You breathe out more oxygen than carbon dioxide. Most people get this wrong.",
+   "visual": {
+    "type": "heart3d",
+    "title": "MOST PEOPLE GET THIS WRONG",
+    "camera": "push_in"
+   }
+  },
+  {
+   "say": "Air goes in with about twenty one percent oxygen.",
+   "visual": {
+    "type": "counter",
+    "value": 21,
+    "label": "OXYGEN, BREATHING IN",
+    "suffix": "%"
+   }
+  },
+  {
+   "say": "It comes out with about sixteen percent. Carbon dioxide? Only about four.",
+   "visual": {
+    "type": "counter",
+    "value": 16,
+    "label": "OXYGEN, BREATHING OUT",
+    "suffix": "%",
+    "note": "carbon dioxide: about 4%"
+   }
+  },
+  {
+   "say": "So why don't you use it all?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Each breath stays seconds, and your blood takes only part of it.",
+   "visual": {
+    "type": "heart3d",
+    "title": "JUST A FEW SECONDS"
+   }
+  },
+  {
+   "say": "So what else is in that breath?",
+   "visual": {
+    "type": "heart3d"
+   }
+  },
+  {
+   "say": "Mostly nitrogen, which your body doesn't use.",
+   "visual": {
+    "type": "heart3d",
+    "title": "MOSTLY NITROGEN"
+   }
+  },
+  {
+   "say": "Cut the lungs open. Trachea, bronchi, and the air sacs where oxygen crosses into your blood.",
+   "visual": {
+    "type": "cutaway",
+    "value": "16%",
+    "label": "OXYGEN LEFT IN YOUR BREATH",
+    "labels_override": [
+     [
+      "TRACHEA",
+      [
+       0.0,
+       1.05
+      ],
+      -1
+     ],
+     [
+      "BRONCHI",
+      [
+       0.32,
+       0.5
+      ],
+      1
+     ],
+     [
+      "AIR SACS",
+      [
+       -0.65,
+       -0.35
+      ],
+      -1
+     ]
+    ]
+   }
+  },
+  {
+   "say": "So with every breath out, remember:",
+   "visual": {
+    "type": "end"
+   }
+  }
+ ]
+}
